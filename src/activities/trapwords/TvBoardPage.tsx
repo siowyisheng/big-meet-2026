@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import {
-  FLOORS, TEAMS, TEAM_NAME, newTrapwordsGame, other, remainingMs, setTimer, timeUp, trapsNeeded,
+  FLOORS, TEAMS, TEAM_NAME, TIMER_CHOICES, newTrapwordsGame, other, remainingMs, setTimer, timeUp, trapsNeeded,
   type TrapwordsGame,
 } from './rules';
 import { FLOOR_ART } from './floors';
@@ -36,9 +36,11 @@ export function TvBoardPage() {
         <div className="tw-tv-actions">
           <span className="tw-timer-setting">
             Timer
-            <button className="ghost" onClick={() => act((g) => setTimer(g, g.timerSeconds - 15))}>−</button>
-            {game.timerSeconds}s
-            <button className="ghost" onClick={() => act((g) => setTimer(g, g.timerSeconds + 15))}>+</button>
+            {TIMER_CHOICES.map((s) => (
+              <button key={s} className={game.timerSeconds === s ? '' : 'ghost'} disabled={!!game.turn} onClick={() => act((g) => setTimer(g, s))}>
+                {s}s
+              </button>
+            ))}
           </span>
           <button className="ghost" onClick={() => document.documentElement.requestFullscreen?.()}>Fullscreen</button>
           <button onClick={confirmNewGame}>New Game</button>

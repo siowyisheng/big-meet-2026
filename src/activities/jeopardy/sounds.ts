@@ -1,4 +1,4 @@
-// Sounds for the TV: the 5-second thinking jingle, a buzz-in blip and a time's-up tone.
+// Sounds for the TV: the thinking jingle (one 5-second tune, repeated to fill the buzz window), a buzz-in blip and a time's-up tone.
 // The jingle is an original tune generated here; the Host can replace it with an uploaded file.
 
 let ctx: AudioContext | null = null;
@@ -21,10 +21,12 @@ function tone(freq: number, start: number, duration: number, type: OscillatorTyp
 
 const NOTE = (semitonesFromA4: number) => 440 * 2 ** (semitonesFromA4 / 12);
 
-/** Plays the jingle; returns a function that stops it. */
-export function playJingle(customUrl: string): () => void {
+/** Plays the jingle for `durationMs`; returns a function that stops it early. */
+export function playJingle(customUrl: string, durationMs = 5000): () => void {
   if (customUrl) {
     const el = new Audio(customUrl);
+    // A short upload repeats until the buzz window ends; the TV stops it then.
+    el.loop = durationMs > 5000;
     el.play().catch(() => {});
     return () => el.pause();
   }
@@ -39,9 +41,13 @@ export function playJingle(customUrl: string): () => void {
     [7, 3], [5, 3.25], [7, 3.5], [10, 3.75],
     [9, 4.1], [7, 4.4],
   ] as const;
-  const oscs = melody.map(([n, at]) => tone(NOTE(n), t0 + at, 0.35, 'triangle', 0.22));
   const bass = [[-14, 0], [-9, 1], [-14, 2], [-9, 3], [-7, 4]] as const;
-  oscs.push(...bass.map(([n, at]) => tone(NOTE(n), t0 + at, 0.8, 'sine', 0.18)));
+  const oscs: OscillatorNode[] = [];
+  for (let rep = 0; rep * 5 < durationMs / 1000; rep++) {
+    const t = t0 + rep * 5;
+    oscs.push(...melody.map(([n, at]) => tone(NOTE(n), t + at, 0.35, 'triangle', 0.22)));
+    oscs.push(...bass.map(([n, at]) => tone(NOTE(n), t + at, 0.8, 'sine', 0.18)));
+  }
   return () => oscs.forEach((o) => { try { o.stop(); } catch { /* already stopped */ } });
 }
 

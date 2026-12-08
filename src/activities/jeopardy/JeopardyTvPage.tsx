@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { serverNow } from '../../shared/sharedDoc';
 import { findClue, type ClueSet } from './clues';
 import {
-  ANSWER_MS, BUZZ_WINDOW_MS, CATEGORY_COUNT, VALUES, adjustScore, backToBoard, clueId, formatMora, goToRound,
+  CATEGORY_COUNT, TIMER_CHOICES, setTimerSeconds, timerMs, VALUES, adjustScore, backToBoard, clueId, formatMora, goToRound,
   judgeCorrect, judgeWrong, newJeopardyGame, pickClue, reopenClue, setShowFinal, start, timeUp, undoJudgement,
   type Contestant, type JeopardyGame, type OpenClue,
 } from './rules';
@@ -24,7 +24,7 @@ export function JeopardyTvPage() {
 
   // The TV ends a buzz window nobody buzzed in.
   const openedAt = game?.current?.stage === 'open' ? game.current.openedAt : undefined;
-  const expired = openedAt !== undefined && now >= openedAt + BUZZ_WINDOW_MS;
+  const expired = !!game && openedAt !== undefined && now >= openedAt + timerMs(game);
   useEffect(() => {
     if (openedAt !== undefined && expired) act((g, t) => timeUp(g, openedAt, t));
   }, [openedAt, expired, act]);
@@ -78,7 +78,7 @@ function useTvSounds(game: JeopardyGame | null, clueSet: ClueSet | null) {
     const isAudioClue = findClue(clueSet, clue.id)?.clue.kind === 'audio';
     if (clue.stage === 'open' && !(sameClue && prev?.stage === 'open' && prev.openedAt === clue.openedAt)) {
       stop();
-      if (!isAudioClue) stopJingle.current = playJingle(clueSet?.jingleUrl ?? '');
+      if (!isAudioClue) stopJingle.current = playJingle(clueSet?.jingleUrl ?? '', timerMs(game!));
     }
     if (clue.stage === 'answering' && prev?.stage !== 'answering') {
       stop();
@@ -115,7 +115,7 @@ function useHostKeys(game: JeopardyGame | null, act: Act) {
 function HostBar({ game, act, storage }: { game: JeopardyGame; act: Act; storage: string | null }) {
   const confirmNewGame = () => {
     if (window.confirm('Start a new game? All Scores go back to 0 and every Clue becomes available again.'))
-      act((g) => newJeopardyGame(g.contestants));
+      act((g) => newJeopardyGame(g.contestants, g.timerSeconds));
   };
   return (
     <header className="jp-hostbar">
@@ -135,6 +135,14 @@ function HostBar({ game, act, storage }: { game: JeopardyGame; act: Act; storage
         <button className="ghost" disabled={!game.beforeLastJudgement} onClick={() => act((g) => undoJudgement(g))}>
           Undo
         </button>
+        <span className="jp-timer-setting" title="Seconds to buzz in, and seconds to answer">
+          Timer
+          {TIMER_CHOICES.map((s) => (
+            <button key={s} className={timerMs(game) === s * 1000 ? '' : 'ghost'} onClick={() => act((g) => setTimerSeconds(g, s))}>
+              {s}s
+            </button>
+          ))}
+        </span>
         <button className="ghost" onClick={() => document.documentElement.requestFullscreen?.()}>Fullscreen</button>
         <button className="ghost" onClick={confirmNewGame}>New Game</button>
       </nav>
@@ -217,12 +225,12 @@ function ClueView({ game, clue, clueSet, now, act }: { game: JeopardyGame; clue:
         )}
       </div>
 
-      {clue.stage === 'open' && <BurnoutLight key={clue.openedAt} startedAt={clue.openedAt!} now={now} />}
+      {clue.stage === 'open' && <BurnoutLight key={clue.openedAt} startedAt={clue.openedAt!} now={now} durationMs={timerMs(game)} />}
 
       {responder && (
         <div className="jp-responder" style={{ '--c': responder.color } as CSSProperties}>
           <span className="jp-responder-name">{responder.name}</span>
-          <span className="jp-responder-time">{Math.max(0, Math.ceil((clue.buzzedAt! + ANSWER_MS - now) / 1000))}</span>
+          <span className="jp-responder-time">{Math.max(0, Math.ceil((clue.buzzedAt! + timerMs(game) - now) / 1000))}</span>
         </div>
       )}
       {others.length > 0 && (
@@ -270,12 +278,12 @@ function AudioClue({ url }: { url: string }) {
 }
 
 /**
- * Light along all four screen edges that burns out over the 5-second buzz window: each edge
+ * Light along all four screen edges that burns out over the buzz window: each edge
  * shrinks toward its middle. Transform-only animation, so it stays smooth on any laptop.
  */
-function BurnoutLight({ startedAt, now }: { startedAt: number; now: number }) {
-  const elapsed = Math.min(BUZZ_WINDOW_MS, Math.max(0, now - startedAt));
-  const timing = { animationDuration: `${BUZZ_WINDOW_MS}ms`, animationDelay: `-${elapsed}ms` };
+function BurnoutLight({ startedAt, now, durationMs }: { startedAt: number; now: number; durationMs: number }) {
+  const elapsed = Math.min(durationMs, Math.max(0, now - startedAt));
+  const timing = { animationDuration: `${durationMs}ms`, animationDelay: `-${elapsed}ms` };
   return (
     <div className="jp-burnout" aria-hidden>
       {['top', 'bottom', 'left', 'right'].map((edge) => (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  BUZZ_WINDOW_MS, LOCKOUT_MS, adjustScore, buzz, formatMora, join, judgeCorrect, judgeWrong, newJeopardyGame,
+  LOCKOUT_MS, setTimerSeconds, timerMs, adjustScore, buzz, formatMora, join, judgeCorrect, judgeWrong, newJeopardyGame,
   pickClue, reopenClue, start, timeUp, undoJudgement, type JeopardyGame,
 } from './rules';
 
@@ -74,9 +74,9 @@ describe('a Clue', () => {
 
   it('reveals the Response when nobody buzzes in time, and refuses late Buzzes', () => {
     const g = opened();
-    expect(timeUp(g, 1000, 1000 + BUZZ_WINDOW_MS - 1)).toMatch(/still time/);
-    expect(buzz(g, 'a', 1000 + BUZZ_WINDOW_MS + 1)).toMatch(/Too late/);
-    expect(ok(timeUp(g, 1000, 1000 + BUZZ_WINDOW_MS)).current?.stage).toBe('revealed');
+    expect(timeUp(g, 1000, 1000 + 5000 - 1)).toMatch(/still time/);
+    expect(buzz(g, 'a', 1000 + 5000 + 1)).toMatch(/Too late/);
+    expect(ok(timeUp(g, 1000, 1000 + 5000)).current?.stage).toBe('revealed');
   });
 
   it('can undo the last judgement', () => {
@@ -98,5 +98,23 @@ describe('Scores', () => {
     const g = ok(adjustScore(withPlayers('a'), 'a', -2));
     expect(formatMora(score(g, 'a'))).toBe('−2M');
     expect(formatMora(10)).toBe('10M');
+  });
+});
+
+describe('the timer setting', () => {
+  it('stretches the buzz window, is kept by New Game, and can only change between Clues', () => {
+    const g = ok(setTimerSeconds(withPlayers('a'), 15));
+    expect(timerMs(g)).toBe(15000);
+    expect(newJeopardyGame(g.contestants, g.timerSeconds).timerSeconds).toBe(15);
+    expect(setTimerSeconds(g, 7)).toMatch(/Pick/);
+    const open = ok(start(ok(pickClue(g, '1-0-0', 1)), 1000));
+    expect(setTimerSeconds(open, 5)).toMatch(/between Clues/);
+    expect(timeUp(open, 1000, 1000 + 14000)).toMatch(/still time/);
+    expect(ok(buzz(open, 'a', 1000 + 14000)).current?.stage).toBe('answering');
+  });
+
+  it('defaults to 5 seconds for games saved before the setting existed', () => {
+    const { timerSeconds: _gone, ...old } = newJeopardyGame();
+    expect(timerMs(old as JeopardyGame)).toBe(5000);
   });
 });

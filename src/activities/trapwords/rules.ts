@@ -12,6 +12,8 @@ export const TOP_FLOOR: Floor = 12;
 
 export const MAX_WRONG_GUESSES = 5;
 export const DEFAULT_TIMER_SECONDS = 60;
+/** Turn lengths the TV board offers. */
+export const TIMER_CHOICES = [40, 60, 80] as const;
 const MAX_TRAP_LENGTH = 30;
 
 /** A player, identified by their phone. */

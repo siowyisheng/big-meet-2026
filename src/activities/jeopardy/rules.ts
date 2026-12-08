@@ -10,8 +10,9 @@ export const VALUES: Record<RoundNumber, readonly number[]> = {
 };
 export const CATEGORY_COUNT = 6;
 
-export const BUZZ_WINDOW_MS = 5000;
-export const ANSWER_MS = 5000;
+/** Seconds the Host can choose for both the buzz window and the answer countdown. */
+export const TIMER_CHOICES = [5, 10, 15] as const;
+export const DEFAULT_TIMER_SECONDS = 5;
 export const LOCKOUT_MS = 250;
 
 /** Contestant colors, assigned in join order: the seven elements, then extras. */
@@ -55,6 +56,8 @@ export interface JeopardyGame {
   /** Device id -> time until which its button is disabled. */
   lockouts: Record<string, number>;
   showFinal: boolean;
+  /** Length of the buzz window and of the answer countdown. Missing in games saved before it existed. */
+  timerSeconds?: number;
   /** The game as it was just before the last CORRECT/WRONG, for undo. */
   beforeLastJudgement: Omit<JeopardyGame, 'beforeLastJudgement'> | null;
 }
@@ -63,7 +66,16 @@ type Result = JeopardyGame | string;
 
 export const clueId = (round: RoundNumber, category: number, row: number) => `${round}-${category}-${row}`;
 
-export function newJeopardyGame(contestants: Contestant[] = []): JeopardyGame {
+/** Milliseconds for the buzz window and for the answer countdown. */
+export const timerMs = (game: Pick<JeopardyGame, 'timerSeconds'>) => (game.timerSeconds ?? DEFAULT_TIMER_SECONDS) * 1000;
+
+export function setTimerSeconds(game: JeopardyGame, seconds: number): Result {
+  if (!(TIMER_CHOICES as readonly number[]).includes(seconds)) return 'Pick 5, 10 or 15 seconds.';
+  if (game.current?.stage === 'open' || game.current?.stage === 'answering') return 'Change the timer between Clues.';
+  return { ...game, timerSeconds: seconds };
+}
+
+export function newJeopardyGame(contestants: Contestant[] = [], timerSeconds = DEFAULT_TIMER_SECONDS): JeopardyGame {
   return {
     id: Math.random().toString(36).slice(2, 8) + Date.now().toString(36),
     round: 1,
@@ -72,6 +84,7 @@ export function newJeopardyGame(contestants: Contestant[] = []): JeopardyGame {
     current: null,
     lockouts: {},
     showFinal: false,
+    timerSeconds,
     beforeLastJudgement: null,
   };
 }
@@ -143,7 +156,7 @@ export function buzz(game: JeopardyGame, deviceId: string, now: number): Result 
   if (clue.wrong.includes(deviceId)) return 'You already answered this Clue.';
   if (clue.buzzes.includes(deviceId)) return 'Already buzzed.';
   if (clue.stage === 'open') {
-    if (now > clue.openedAt! + BUZZ_WINDOW_MS) return 'Too late.';
+    if (now > clue.openedAt! + timerMs(game)) return 'Too late.';
     return { ...game, current: { ...clue, stage: 'answering', buzzes: [deviceId], buzzedAt: now } };
   }
   // Someone is already answering: record this Buzz so the phone owner sees it worked.
@@ -154,7 +167,7 @@ export function buzz(game: JeopardyGame, deviceId: string, now: number): Result 
 export function timeUp(game: JeopardyGame, openedAt: number, now: number): Result {
   const clue = game.current;
   if (clue?.stage !== 'open' || clue.openedAt !== openedAt) return 'Not running.';
-  if (now < openedAt + BUZZ_WINDOW_MS) return 'There is still time.';
+  if (now < openedAt + timerMs(game)) return 'There is still time.';
   return { ...game, current: { ...clue, stage: 'revealed' } };
 }
 

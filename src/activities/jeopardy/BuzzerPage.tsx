@@ -5,7 +5,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { NameGate } from '../../shared/NameGate';
 import { getDeviceId, setPlayerName, usePlayerName } from '../../shared/player';
 import { serverNow } from '../../shared/sharedDoc';
-import { ANSWER_MS, buzz, formatMora, join, type JeopardyGame } from './rules';
+import { buzz, timerMs, formatMora, join, type JeopardyGame } from './rules';
 import { MORA_ICON, useJeopardyGame } from './useJeopardy';
 import './jeopardy.css';
 
@@ -103,7 +103,7 @@ function buttonState(game: JeopardyGame, me: string, now: number, lockedUntil: n
   if (clue.stage === 'reading') return { kind: 'idle', label: 'Wait for START…' };
   const place = clue.buzzes.indexOf(me);
   if (clue.stage === 'answering' && place === 0) {
-    return { kind: 'answering', secondsLeft: Math.max(0, Math.ceil((clue.buzzedAt! + ANSWER_MS - now) / 1000)) };
+    return { kind: 'answering', secondsLeft: Math.max(0, Math.ceil((clue.buzzedAt! + timerMs(game) - now) / 1000)) };
   }
   if (place > 0) return { kind: 'queued', place: place + 1 };
   return { kind: 'ready' };
