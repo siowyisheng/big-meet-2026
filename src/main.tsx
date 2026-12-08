@@ -4,6 +4,8 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { Hub } from './hub/Hub';
 import { BoardPage } from './activities/codenames/BoardPage';
 import { KeyPage } from './activities/codenames/KeyPage';
+import { TvBoardPage } from './activities/trapwords/TvBoardPage';
+import { TeamRoomPage } from './activities/trapwords/TeamRoomPage';
 import './styles.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -13,6 +15,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<Hub />} />
         <Route path="/codenames" element={<BoardPage />} />
         <Route path="/codenames/key" element={<KeyPage />} />
+        <Route path="/trapwords" element={<TvBoardPage />} />
+        <Route path="/trapwords/:team" element={<TeamRoomPage />} />
         <Route path="*" element={<Hub />} />
       </Routes>
     </BrowserRouter>

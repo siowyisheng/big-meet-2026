@@ -19,6 +19,16 @@ const ACTIVITIES: Activity[] = [
     ],
     art: '/art/codenames/pyro-hu-tao.webp',
   },
+  {
+    name: 'Teyvat Trapwords',
+    blurb: 'Climb four Floors of the Abyss. Describe the word, dodge the Traps.',
+    links: [
+      { to: '/trapwords', label: 'TV board (laptop)' },
+      { to: '/trapwords/mondstadt', label: 'Team Mondstadt (phones)' },
+      { to: '/trapwords/liyue', label: 'Team Liyue (phones)' },
+    ],
+    art: '/art/trapwords/floor12-array.webp',
+  },
 ];
 
 export function Hub() {

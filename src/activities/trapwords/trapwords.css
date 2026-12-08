@@ -1,0 +1,120 @@
+.tw-loading { display: grid; place-items: center; min-height: 100vh; padding: 2rem; text-align: center; color: var(--gold); font-size: 1.3rem; }
+.tw-mondstadt { --team: #3fb8a4; --team-ink: #06201c; }
+.tw-liyue { --team: #e0a93b; --team-ink: #2a1c02; }
+.tw-home { text-decoration: none; font-size: 0.9rem; }
+
+/* ---------- TV board ---------- */
+.tw-tv {
+  height: 100vh; display: grid; gap: 1vh 1.2vw; padding: 1.2vh 1.2vw;
+  grid-template-columns: 1fr minmax(320px, 30vw);
+  grid-template-rows: auto 1fr;
+}
+.tw-tv-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; }
+.tw-tv-top h1 { margin: 0; color: var(--gold); font-size: 1.6rem; }
+.tw-tv-actions { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.tw-timer-setting { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink-dim); }
+.tw-timer-setting button { padding: 0.1em 0.7em; }
+
+.tw-tower { display: grid; grid-template-rows: repeat(4, 1fr); gap: 1vh; min-height: 0; }
+.tw-floor {
+  position: relative; display: grid; grid-template-columns: minmax(200px, 22vw) 1fr auto; align-items: center; gap: 1vw;
+  border-radius: 16px; padding: 0 1.2vw; overflow: hidden; min-height: 0;
+  border: 2px solid #d3bc8e66; box-shadow: inset 0 0 40px #0008;
+}
+.tw-floor + .tw-floor::before {
+  /* the stairway linking a Floor to the one above */
+  content: ''; position: absolute; top: -1.2vh; left: 7vw; width: 1.4vw; height: 1.6vh; background: #d3bc8e88; border-radius: 3px;
+}
+.tw-floor-3 { background: linear-gradient(90deg, #2f3d22, #4d5a2c 60%, #2a2f1c); }
+.tw-floor-6 { background: linear-gradient(90deg, #2c1f45, #4a2f6e 60%, #23173a); }
+.tw-floor-9 { background: linear-gradient(90deg, #4a3518, #7a5a2a 60%, #3a2a12); }
+.tw-floor-12 { background: linear-gradient(90deg, #1b2f44, #2d5677 60%, #152536); }
+.tw-floor-label { display: flex; align-items: center; gap: 0.8vw; font-size: clamp(0.8rem, 1.1vw, 1.2rem); line-height: 1.3; }
+.tw-floor-number {
+  font-size: clamp(2rem, 4.5vw, 5rem); font-weight: bold; color: var(--gold); text-shadow: 0 2px 8px #000;
+  min-width: 1.6em; text-align: center;
+}
+.tw-floor-teams { display: flex; gap: 1vw; flex-wrap: wrap; }
+.tw-token {
+  display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3em 1.1em 0.3em 0.4em;
+  background: var(--team); color: var(--team-ink); border-radius: 999px; font-weight: bold;
+  font-size: clamp(1rem, 1.6vw, 1.8rem); box-shadow: 0 3px 10px #0009; white-space: nowrap;
+}
+.tw-token img { width: 1.8em; height: 1.8em; }
+.tw-token.tw-active { animation: tw-glow 1.4s ease-in-out infinite alternate; }
+@keyframes tw-glow { to { box-shadow: 0 0 0 4px #fff8, 0 0 30px var(--team); } }
+.tw-floor-art { display: flex; height: 100%; align-items: flex-end; gap: 0.3vw; padding-top: 0.6vh; }
+.tw-floor-art img { height: 95%; max-width: 9vw; object-fit: cover; border-radius: 10px; opacity: 0.9; }
+
+.tw-status {
+  display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; overflow: hidden;
+  background: var(--night-2); border: 1px solid #d3bc8e44; border-radius: 16px; padding: 2vh 1.4vw;
+}
+.tw-now { display: flex; align-items: center; gap: 1vw; background: var(--team); color: var(--team-ink); border-radius: 14px; padding: 1.2vh 1vw; }
+.tw-now img { width: 4vw; max-width: 64px; }
+.tw-now-label { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; }
+.tw-now-team { font-size: clamp(1.3rem, 2.2vw, 2.4rem); font-weight: bold; }
+.tw-final-note { color: var(--gold); font-weight: bold; }
+.tw-turn { text-align: center; }
+.tw-turn-cluegiver { font-size: 1.3rem; }
+.tw-countdown { font-size: clamp(3rem, 9vw, 9rem); font-weight: bold; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.tw-countdown.tw-urgent { color: #ff6b5a; animation: tw-pulse 0.5s ease-in-out infinite alternate; }
+@keyframes tw-pulse { to { transform: scale(1.06); } }
+.tw-guesses { display: flex; justify-content: center; gap: 0.6em; margin: 0.6em 0; }
+.tw-guesses span { width: 1.4em; height: 1.4em; border-radius: 50%; border: 2px solid var(--gold); }
+.tw-guesses .tw-guess-used { background: #ff6b5a; border-color: #ff6b5a; }
+.tw-prep { list-style: none; padding: 0; margin: 0; font-size: 1.2rem; display: grid; gap: 0.5em; }
+.tw-prep li::before { content: '○ '; color: var(--ink-dim); }
+.tw-prep li.tw-done::before { content: '● '; color: #7ee08a; }
+.tw-rooms-hint { margin-top: auto; font-size: 0.75rem; color: var(--ink-dim); overflow-wrap: anywhere; }
+.tw-rooms-hint strong { color: var(--gold); }
+.tw-victory { text-align: center; }
+.tw-victory img { max-width: 60%; border-radius: 16px; }
+.tw-victory h2 { color: var(--gold); font-size: 2rem; }
+
+.tw-reveal { border-radius: 12px; padding: 0.8rem 1rem; background: #0003; border: 1px solid #ffffff22; }
+.tw-reveal.tw-outcome-cleared { border-color: #7ee08a; }
+.tw-reveal.tw-outcome-trapped { border-color: #ff6b5a; }
+.tw-reveal-head { color: var(--ink-dim); font-size: 0.9rem; }
+.tw-reveal-word { font-size: 1.8rem; font-weight: bold; color: var(--gold); margin: 0.2em 0; }
+.tw-trap-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tw-trap-chips li { background: #ffffff14; padding: 0.15em 0.6em; border-radius: 999px; font-size: 0.9rem; }
+.tw-trap-chips li.tw-said { background: #ff6b5a; color: #fff; font-weight: bold; }
+
+/* ---------- Team Rooms (phones) ---------- */
+.tw-room { max-width: 560px; margin: 0 auto; padding: 0.8rem; display: flex; flex-direction: column; gap: 0.8rem; min-height: 100vh; }
+.tw-room-top { display: flex; align-items: center; gap: 0.7rem; border-bottom: 3px solid var(--team); padding-bottom: 0.6rem; }
+.tw-room-top img { width: 48px; }
+.tw-room-top h1 { margin: 0; font-size: 1.4rem; color: var(--team); }
+.tw-room-top .tw-home { margin-left: auto; }
+.tw-room-sub { font-size: 0.85rem; color: var(--ink-dim); }
+.tw-link { background: none; color: var(--gold); padding: 0; text-decoration: underline; font-size: inherit; }
+.tw-gate { justify-content: center; align-items: center; text-align: center; }
+.tw-gate img { width: 96px; }
+.tw-gate label { display: grid; gap: 0.4rem; width: 100%; max-width: 300px; }
+.tw-room input { font: inherit; padding: 0.6em 0.8em; border-radius: 10px; border: 1px solid #d3bc8e88; background: #0004; color: var(--ink); width: 100%; }
+.tw-card { background: var(--night-2); border: 1px solid #ffffff1f; border-radius: 14px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.tw-card p { margin: 0; }
+.tw-card-title { color: var(--ink-dim); font-size: 0.9rem; }
+.tw-card-title strong { color: var(--gold); }
+.tw-secret { font-size: 2.4rem; font-weight: bold; color: var(--gold); text-align: center; overflow-wrap: anywhere; }
+.tw-secret-small { font-size: 1.8rem; }
+.tw-cluegiver { border: 2px solid var(--team); }
+.tw-big { font-size: 1.4rem; padding: 0.8em; border-radius: 14px; }
+.tw-big:disabled { opacity: 0.5; cursor: default; }
+.tw-hint { color: var(--ink-dim); font-size: 0.9rem; text-align: center; }
+.tw-error { background: #ff6b5a22; border: 1px solid #ff6b5a; border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+.tw-win { text-align: center; font-size: 1.6rem; color: var(--gold); font-weight: bold; }
+.tw-trap-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.tw-trap-list li { display: flex; justify-content: space-between; align-items: center; background: #ffffff10; padding: 0.4em 0.4em 0.4em 0.8em; border-radius: 8px; }
+.tw-delete { background: transparent; color: #ff8a7a; font-size: 1.3rem; padding: 0 0.5em; }
+.tw-add-trap { display: flex; gap: 0.5rem; }
+.tw-judge { border: 2px solid #ff6b5a; }
+.tw-judge .tw-countdown { font-size: 4rem; }
+.tw-judge-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.tw-judge-buttons button { padding: 1em 0.5em; font-size: 1.1rem; border-radius: 12px; }
+.tw-wrong { grid-column: 1 / -1; background: #d9cfbd; }
+.tw-correct { background: #7ee08a; }
+.tw-trapped { background: #ff6b5a; color: #fff; }
+.tw-trap-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tw-trap-pick button { background: #ff6b5a; color: #fff; border-radius: 10px; }
