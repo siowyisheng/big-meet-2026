@@ -4,6 +4,7 @@ import './hub.css';
 interface Activity {
   name: string;
   blurb: string;
+  /** Paths in this site, or full URLs for Activities hosted elsewhere (opened in a new tab). */
   links: { to: string; label: string }[];
   art: string;
 }
@@ -29,6 +30,12 @@ const ACTIVITIES: Activity[] = [
     ],
     art: '/art/trapwords/floor12-array.webp',
   },
+  {
+    name: 'Just One Unlimited',
+    blurb: 'Everyone writes a one-word clue; matching clues cancel out.',
+    links: [{ to: 'https://siowyisheng.github.io/just-one-unlimited/', label: 'Open Just One Unlimited ↗' }],
+    art: '/art/codenames/pyro-klee.webp',
+  },
 ];
 
 export function Hub() {
@@ -46,11 +53,17 @@ export function Hub() {
               <h2>{a.name}</h2>
               <p>{a.blurb}</p>
               <nav>
-                {a.links.map((l) => (
-                  <Link key={l.to} to={l.to}>
-                    {l.label}
-                  </Link>
-                ))}
+                {a.links.map((l) =>
+                  l.to.startsWith('http') ? (
+                    <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link key={l.to} to={l.to}>
+                      {l.label}
+                    </Link>
+                  ),
+                )}
               </nav>
             </div>
           </article>
