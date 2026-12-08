@@ -42,13 +42,6 @@ export function useNow(running: boolean): number {
   return running ? now : serverNow();
 }
 
-export function getDeviceId(): string {
-  let id = localStorage.getItem('trapwords:device');
-  if (!id) {
-    id = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem('trapwords:device', id);
-  }
-  return id;
-}
+export { getDeviceId } from '../../shared/player';
 
 export const formatSeconds = (ms: number) => `${Math.ceil(ms / 1000)}`;

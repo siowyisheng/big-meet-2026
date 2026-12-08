@@ -11,3 +11,6 @@
 .hub-card h2 { margin: 0 0 0.3em; }
 .hub-card p { margin: 0 0 0.8em; color: var(--ink-dim); }
 .hub-card nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hub-player { color: var(--ink-dim); }
+.hub-player strong { color: var(--gold); }
+.hub-link { background: none; color: var(--gold); padding: 0; text-decoration: underline; font-size: inherit; }

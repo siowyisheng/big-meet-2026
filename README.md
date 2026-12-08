@@ -9,6 +9,9 @@ Small pages for running the activities at Genshin Big Meet 2026. See `CONTEXT.md
 | `/codenames/key` | Codenames Key, for the Spymasters' phones. Always shows the live Game's Key and refreshes every 3 s |
 | `/trapwords` | Teyvat Trapwords TV board, for the laptop on the TV: the four Floors, whose Turn it is, timer and guesses, the reveal after each Turn, timer length and New Game |
 | `/trapwords/mondstadt`, `/trapwords/liyue` | Team Rooms, for phones: write Traps for the other team's Secret Word, judge their Turn, become your team's Cluegiver |
+| `/jeopardy` | Genshin Jeopardy TV, for the laptop on the TV. The Host picks Clues, presses START, and judges CORRECT / WRONG. Keys: Space = START, C = CORRECT, W = WRONG, Esc = back to the board. Right-click a used tile to re-open it; hover a Score to adjust it |
+| `/jeopardy/buzz` | Buzzer, for each Contestant's phone |
+| `/jeopardy/author` | Write the Clues, behind a passcode. The first visit sets the passcode. Each Clue is text, an image or audio. Upload a file or paste a URL. Saves as you type |
 
 ## Develop
 
@@ -24,10 +27,13 @@ npm test
 
 1. Import this repository in Vercel. It detects Vite; no settings to change.
 2. In the project, open **Storage** → **Create Database** → **Upstash for Redis** (free plan) and connect it to the project. This adds the `KV_REST_API_URL` and `KV_REST_API_TOKEN` environment variables.
-3. Redeploy. The Board's tray hint stops saying "server store not set up" once it works.
+3. For Jeopardy uploads: **Storage** → **Create Database** → **Blob**, and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`. Without it, the author page can still use pasted image and audio URLs.
+4. Redeploy. The Board's tray hint stops saying "server store not set up" once it works.
 
 ## Editing
 
 - Word List: `src/activities/codenames/wordList.ts` (Trapwords draws its Secret Words from `TRAPWORDS_WORDS`, the simpler Genshin words in the same file) (keep 300 Genshin + 100 everyday, or update the test).
 - Cover Tile art: `public/art/codenames/`, mapped in `src/activities/codenames/coverTiles.ts`. Images are from the Genshin Impact Fandom wiki; all characters and art belong to HoYoverse. Fan use only.
+- Jeopardy Categories and art: Category names start in `src/activities/jeopardy/clues.ts` and can be renamed on `/jeopardy/author`. Art is in `public/art/jeopardy/`.
+- Player Name: set once per phone and shared by every Activity (`src/shared/player.ts`). Change it from the Hub.
 - New Activity: add a page under `src/activities/`, a route in `src/main.tsx`, and an entry in `ACTIVITIES` in `src/hub/Hub.tsx`.

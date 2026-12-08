@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { setPlayerName, usePlayerName } from '../shared/player';
 import './hub.css';
 
 interface Activity {
@@ -31,6 +32,16 @@ const ACTIVITIES: Activity[] = [
     art: '/art/trapwords/floor12-array.webp',
   },
   {
+    name: 'Genshin Jeopardy',
+    blurb: 'Pick a Category, buzz first, win millions of Mora.',
+    links: [
+      { to: '/jeopardy', label: 'TV (laptop)' },
+      { to: '/jeopardy/buzz', label: 'Buzzer (phones)' },
+      { to: '/jeopardy/author', label: 'Write Clues (Host)' },
+    ],
+    art: '/art/jeopardy/mora.webp',
+  },
+  {
     name: 'Just One Unlimited',
     blurb: 'Everyone writes a one-word clue; matching clues cancel out.',
     links: [{ to: 'https://siowyisheng.github.io/just-one-unlimited/', label: 'Open Just One Unlimited ↗' }],
@@ -39,11 +50,20 @@ const ACTIVITIES: Activity[] = [
 ];
 
 export function Hub() {
+  const name = usePlayerName();
+  const changeName = () => {
+    const next = window.prompt('Your name (used across all activities on this device):', name);
+    if (next !== null && next.trim()) setPlayerName(next);
+  };
   return (
     <main className="hub">
       <header className="hub-header">
         <p className="hub-eyebrow">Six travelers · one day · one evening</p>
         <h1>Genshin Big Meet 2026</h1>
+        <p className="hub-player">
+          {name ? <>You are <strong>{name}</strong> </> : 'You haven’t picked a name yet. '}
+          <button className="hub-link" onClick={changeName}>{name ? 'change' : 'pick one'}</button>
+        </p>
       </header>
       <section className="hub-activities">
         {ACTIVITIES.map((a) => (

@@ -1,6 +1,8 @@
 // A Team Room, on each player's phone. Players write Traps for the other team's Secret Word,
 // judge the other team's Turn, and one of them can become their own team's Cluegiver.
 import { useEffect, useState, type FormEvent } from 'react';
+import { NameGate } from '../../shared/NameGate';
+import { setPlayerName, usePlayerName } from '../../shared/player';
 import { Link, useParams } from 'react-router';
 import {
   TEAM_NAME, addTrap, claimCluegiver, claimJudge, correctGuess, deleteTrap, other, releaseCluegiver, releaseJudge, remainingMs,
@@ -11,12 +13,10 @@ import { Countdown, GuessDots, Reveal } from './TurnStatus';
 import { EMBLEM, WORDS, getDeviceId, useNow, useTrapwords } from './useTrapwords';
 import './trapwords.css';
 
-const NAME_KEY = 'trapwords:name';
-
 export function TeamRoomPage() {
   const { team: param } = useParams();
   const team: TeamId | null = param === 'mondstadt' || param === 'liyue' ? param : null;
-  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? '');
+  const name = usePlayerName();
   const [error, setError] = useState<string | null>(null);
   const { game, storage, act } = useTrapwords();
   const now = useNow(!!game?.turn);
@@ -29,7 +29,13 @@ export function TeamRoomPage() {
   }, [turnStart, expired, act]);
 
   if (!team) return <div className="tw-loading">No such Team Room. Try /trapwords/mondstadt or /trapwords/liyue.</div>;
-  if (!name) return <NameGate team={team} onName={setName} />;
+  if (!name)
+    return (
+      <NameGate className={`tw-${team}`}>
+        <img src={EMBLEM[team]} alt="" width={96} />
+        <h1 style={{ color: 'var(--team)', margin: 0 }}>{TEAM_NAME[team]}</h1>
+      </NameGate>
+    );
   if (!game) return <div className="tw-loading">Opening the Domain…</div>;
 
   const run = async (rule: Parameters<typeof act>[0]) => {
@@ -48,7 +54,7 @@ export function TeamRoomPage() {
           <h1>{TEAM_NAME[team]}</h1>
           <div className="tw-room-sub">
             Floor {game.positions[team]} · you are {name}{' '}
-            <button className="tw-link" onClick={() => setName('')}>change</button>
+            <button className="tw-link" onClick={() => setPlayerName('')}>change</button>
           </div>
         </div>
         <Link to="/" className="tw-home">Hub</Link>
@@ -86,28 +92,6 @@ interface PanelProps {
   game: TrapwordsGame;
   team: TeamId;
   run: Run;
-}
-
-function NameGate({ team, onName }: { team: TeamId; onName: (n: string) => void }) {
-  const [draft, setDraft] = useState('');
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    const n = draft.trim().slice(0, 20);
-    if (!n) return;
-    localStorage.setItem(NAME_KEY, n);
-    onName(n);
-  };
-  return (
-    <form className={`tw-room tw-${team} tw-gate`} onSubmit={submit}>
-      <img src={EMBLEM[team]} alt="" />
-      <h1>{TEAM_NAME[team]}</h1>
-      <label>
-        Your name
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus maxLength={20} />
-      </label>
-      <button type="submit">Enter the Team Room</button>
-    </form>
-  );
 }
 
 function CluegiverView({ game, team, now, run }: PanelProps & { now: number }) {
