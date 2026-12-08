@@ -89,3 +89,17 @@ _Avoid_: banned word, taboo
 **Cluegiver**:
 The one player on the guessing team who sees the Secret Word (but not its Traps) and describes it to teammates.
 _Avoid_: Spymaster (that is Codenames), clue giver
+
+**Turn**:
+One team's go: its Cluegiver starts a timer and describes the Secret Word; the team has up to 5 wrong guesses. Ends as Cleared (correct guess), Trapped (Cluegiver said a Trap), or Failed (5 wrong guesses or time ran out).
+_Avoid_: round (that is both teams' Turns), attempt
+
+**Round**:
+Team Mondstadt's Turn followed by Team Liyue's Turn.
+
+**Clear Time**:
+Seconds from the start of a Turn to its correct guess. Only used to decide the winner when both teams clear Floor 12 in the same Round.
+
+**Trapwords Game**:
+Everything from both teams starting on Floor 3 until one team wins. Starting a new one resets both Positions.
+_Avoid_: match, run
