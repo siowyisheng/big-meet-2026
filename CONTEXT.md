@@ -53,8 +53,39 @@ The team (Red or Blue) chosen at random each Game to go first; it has 9 Word Car
 - A **Board** has exactly 25 **Word Cards**, drawn without repeats from the **Word List**
 - A **Cover Tile** is placed by hand. The **Board** never consults the **Key**
 - Both **Spymasters** see the same **Key**: the one belonging to the live **Game**
+- In Trapwords, each team writes the **Traps** for the **Secret Word** the other team must guess
+- A **Secret Word** has exactly as many **Traps** as the guessing team's **Floor** number
 
 ## Example dialogue
 
 > **Dev:** "When someone presses New Game, do the Spymasters' phones need to rescan anything?"
 > **Domain expert:** "No. The Key page always shows the Key of the live Game, so they just see it change."
+
+### Trapwords
+
+**Team Mondstadt** / **Team Liyue**:
+The two teams in Trapwords. Team Mondstadt always guesses first.
+_Avoid_: Team Pyro / Team Hydro (those are Codenames teams)
+
+**Team Room**:
+A team's own mobile page, opened on each of that team's phones. Shows the Secret Word the *other* team must guess, and that word's Traps.
+_Avoid_: room (alone), lobby
+
+**Floor**:
+One of the four stages on the TV board, numbered 3, 6, 9 and 12. The number is how many Traps a team faces while on it. Floor 3 is hilichurls, 6 is Abyss Mages, 9 is Eremites, 12 is the Perpetual Mechanical Array.
+_Avoid_: room, chamber, level
+
+**Position**:
+The Floor a team is currently on. Both teams start on Floor 3; clearing a Floor moves the team up to the next.
+
+**Secret Word**:
+The word a team is trying to guess. Drawn at random, known to the opposing team and to the guessing team's Cluegiver only.
+_Avoid_: target, answer
+
+**Trap**:
+A forbidden word written by the opposing team for a Secret Word. If the Cluegiver says one, the attempt fails. A Secret Word gets as many Traps as the guessing team's Floor number.
+_Avoid_: banned word, taboo
+
+**Cluegiver**:
+The one player on the guessing team who sees the Secret Word (but not its Traps) and describes it to teammates.
+_Avoid_: Spymaster (that is Codenames), clue giver
