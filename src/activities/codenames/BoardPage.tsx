@@ -105,7 +105,7 @@ export function BoardPage() {
           <img src={EMBLEM[game.startingTeam]} alt="" />
           {TEAM_NAME[game.startingTeam]} goes first
         </div>
-        {assassinFound && <div className="cn-banner cn-assassin">The Abyss Mage has been found!</div>}
+        {assassinFound && <div className="cn-banner cn-assassin">Ronova has been found!</div>}
         {!assassinFound && winner && (
           <div className={`cn-banner cn-${winner}`}>{TEAM_NAME[winner]} found all their words!</div>
         )}

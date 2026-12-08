@@ -1,5 +1,5 @@
 // The Cover Tiles for a Game: exactly as many of each Kind as its Key calls for,
-// each with its own Genshin art (Pyro characters, Hydro characters, Hilichurls, an Abyss Mage).
+// each with its own Genshin art (Pyro characters, Hydro characters, Hilichurls, Ronova).
 import { KINDS, kindCounts, type Kind, type Team } from './game';
 
 export interface CoverTile {
@@ -26,7 +26,7 @@ const ART: Record<Kind, [file: string, label: string][]> = {
     ['neutral-grenadier', 'Hilichurl Grenadier'], ['neutral-guard', 'Hilichurl Guard'],
     ['neutral-mitachurl', 'Mitachurl'],
   ],
-  assassin: [['assassin-abyss-mage', 'Abyss Mage']],
+  assassin: [['assassin-ronova', 'Ronova']],
 };
 
 export const artUrl = (file: string) => `/art/codenames/${file}.webp`;

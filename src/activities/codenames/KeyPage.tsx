@@ -44,7 +44,7 @@ export function KeyPage() {
   if (!revealed) {
     return (
       <div className="cn-key-page cn-gate">
-        <img src={artUrl('assassin-abyss-mage')} alt="" />
+        <img src={artUrl('assassin-ronova')} alt="" />
         <h1>Spymasters only</h1>
         <p>Guessers, look away!</p>
         <button onClick={() => setReveal(true)}>I'm a Spymaster: show the Key</button>

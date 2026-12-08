@@ -12,7 +12,7 @@ interface Activity {
 const ACTIVITIES: Activity[] = [
   {
     name: 'Genshin Codenames',
-    blurb: 'Two teams, 25 words, one Abyss Mage to avoid.',
+    blurb: 'Two teams, 25 words, one Ronova to avoid.',
     links: [
       { to: '/codenames', label: 'Board (laptop)' },
       { to: '/codenames/key', label: 'Spymaster Key (phones)' },
