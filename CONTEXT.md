@@ -79,7 +79,7 @@ _Avoid_: room, chamber, level
 The Floor a team is currently on. Both teams start on Floor 3; clearing a Floor moves the team up to the next.
 
 **Secret Word**:
-The word a team is trying to guess. Drawn at random, known to the opposing team and to the guessing team's Cluegiver only.
+The word a team is trying to guess. Drawn at random from the simpler, easy-to-describe Genshin words of the Word List; known to the opposing team and to the guessing team's Cluegiver only.
 _Avoid_: target, answer
 
 **Trap**:

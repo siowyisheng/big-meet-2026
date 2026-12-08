@@ -416,3 +416,33 @@ const EVERYDAY = [
 export const GENSHIN_WORDS: readonly string[] = [...GENSHIN_CHARACTERS, ...GENSHIN_PLACES, ...GENSHIN_LORE];
 export const EVERYDAY_WORDS: readonly string[] = EVERYDAY;
 export const WORD_LIST: readonly string[] = [...GENSHIN_WORDS, ...EVERYDAY_WORDS];
+
+/**
+ * The simpler Genshin words: well-known and easy to describe out loud.
+ * Teyvat Trapwords draws its Secret Words from these.
+ */
+export const TRAPWORDS_WORDS: readonly string[] = [
+  // Characters
+  'Albedo', 'Amber', 'Barbara', 'Bennett', 'Diluc', 'Diona', 'Eula', 'Fischl', 'Jean', 'Kaeya',
+  'Klee', 'Lisa', 'Mona', 'Noelle', 'Razor', 'Sucrose', 'Venti', 'Beidou', 'Ganyu', 'Hu Tao',
+  'Keqing', 'Ningguang', 'Qiqi', 'Shenhe', 'Xiangling', 'Xiao', 'Xingqiu', 'Yelan', 'Zhongli',
+  'Ayaka', 'Itto', 'Kazuha', 'Kokomi', 'Raiden', 'Yae Miko', 'Yoimiya', 'Alhaitham', 'Collei',
+  'Cyno', 'Nahida', 'Nilou', 'Tighnari', 'Wanderer', 'Arlecchino', 'Furina', 'Lyney', 'Navia',
+  'Neuvillette', 'Wriothesley', 'Mavuika', 'Childe', 'Paimon', 'Dainsleif', 'Signora',
+  'Scaramouche', 'Columbina', 'Lumine', 'Aether', 'Traveler', 'Katheryne',
+  // Places
+  'Teyvat', 'Mondstadt', 'Liyue', 'Inazuma', 'Sumeru', 'Fontaine', 'Natlan', 'Snezhnaya',
+  'Celestia', 'Dragonspine', 'Dawn Winery', 'Liyue Harbor', 'Wangshu Inn', 'The Chasm',
+  'Spiral Abyss', 'Serenitea Pot', 'Sacred Sakura',
+  // Things
+  'Primogem', 'Mora', 'Intertwined Fate', 'Resin', 'Wish', 'Banner', 'Pity', 'Constellation',
+  'Artifact', 'Claymore', 'Polearm', 'Catalyst', 'Vision', 'Gnosis', 'Archon', 'Adeptus', 'Fatui',
+  'Harbinger', 'Hilichurl', 'Mitachurl', 'Slime', 'Abyss Mage', 'Ruin Guard', 'Treasure Hoarder',
+  'Dvalin', 'Weekly Boss', 'Sweet Madame', 'Almond Tofu', 'Sweet Flower', 'Cecilia', 'Glaze Lily',
+  'Qingxin', 'Mint', 'Sunsettia', 'Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo',
+  'Vaporize', 'Melt', 'Overloaded', 'Swirl', 'Freeze', 'Bloom', 'Elemental Burst', 'Stamina',
+  'Glider', 'Seelie', 'Oculus', 'Waypoint', 'Statue', 'Commission', 'Welkin Moon',
+  'Adventure Rank', 'Ley Line', 'Domain', 'Teapot', 'Fishing', 'Lantern Rite', 'Windblume',
+  'Knights', 'Yaksha', 'Akademiya', 'Eremite', 'Unknown God', 'Morax', 'Barbatos', 'Rex Lapis',
+  'Guoba', 'Dodoco', 'Oz', 'Baron Bunny', 'Kitsune', 'Gacha', 'Five-Star',
+];

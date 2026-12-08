@@ -1,10 +1,10 @@
 // The live Teyvat Trapwords Game, shared by the TV board and both Team Rooms.
 import { useCallback, useEffect, useState } from 'react';
 import { serverNow, useSharedDoc } from '../../shared/sharedDoc';
-import { GENSHIN_WORDS } from '../codenames/wordList';
+import { TRAPWORDS_WORDS } from '../codenames/wordList';
 import { newTrapwordsGame, type TeamId, type TrapwordsGame } from './rules';
 
-export const WORDS = GENSHIN_WORDS;
+export const WORDS = TRAPWORDS_WORDS;
 const DOC = 'trapwords';
 const POLL_MS = 1200;
 

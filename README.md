@@ -28,6 +28,6 @@ npm test
 
 ## Editing
 
-- Word List: `src/activities/codenames/wordList.ts` (Trapwords draws its Secret Words from the 300 Genshin words) (keep 300 Genshin + 100 everyday, or update the test).
+- Word List: `src/activities/codenames/wordList.ts` (Trapwords draws its Secret Words from `TRAPWORDS_WORDS`, the simpler Genshin words in the same file) (keep 300 Genshin + 100 everyday, or update the test).
 - Cover Tile art: `public/art/codenames/`, mapped in `src/activities/codenames/coverTiles.ts`. Images are from the Genshin Impact Fandom wiki; all characters and art belong to HoYoverse. Fan use only.
 - New Activity: add a page under `src/activities/`, a route in `src/main.tsx`, and an entry in `ACTIVITIES` in `src/hub/Hub.tsx`.
