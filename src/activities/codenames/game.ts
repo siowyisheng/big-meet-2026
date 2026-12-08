@@ -58,6 +58,16 @@ export function newGame(wordList: readonly string[], random: () => number = Math
   };
 }
 
+/** Replaces one Word Card's word with a random Word List word not already on the Board. The Key is unchanged. */
+export function swapWord(game: Game, index: number, wordList: readonly string[], random: () => number = Math.random): Game {
+  const onBoard = new Set(game.words);
+  const candidates = [...new Set(wordList)].filter((w) => !onBoard.has(w));
+  if (candidates.length === 0) return game;
+  const words = [...game.words];
+  words[index] = candidates[Math.floor(random() * candidates.length)];
+  return { ...game, words };
+}
+
 export function isGame(value: unknown): value is Game {
   if (typeof value !== 'object' || value === null) return false;
   const g = value as Record<string, unknown>;

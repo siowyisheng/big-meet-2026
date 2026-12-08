@@ -2,7 +2,7 @@
 // The Board never consults the Key: tiles are placed by hand as the Spymasters call them.
 import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react';
 import { Link } from 'react-router';
-import { KIND_NAME, KINDS, TEAM_NAME, newGame, type Game, type Kind } from './game';
+import { KIND_NAME, KINDS, TEAM_NAME, newGame, swapWord, type Game, type Kind } from './game';
 import { coverTilesFor, EMBLEM, type CoverTile } from './coverTiles';
 import { fetchLiveGame, publishGame, type Storage } from './liveGame';
 import { WORD_LIST } from './wordList';
@@ -85,6 +85,13 @@ export function BoardPage() {
     },
   });
 
+  const swapWordAt = async (index: number) => {
+    if (!game) return;
+    const g = swapWord(game, index, WORD_LIST);
+    setGame(g);
+    setStorage(await publishGame(g));
+  };
+
   const confirmNewGame = () => {
     if (window.confirm('Start a New Game? This replaces the Board and the Spymasters’ Key.')) startNewGame();
   };
@@ -125,6 +132,11 @@ export function BoardPage() {
               {...dropProps(i, (id) => placeTile(id, i))}
             >
               <span className="cn-word">{word}</span>
+              {!tile && (
+                <button className="cn-swap" title="Swap this word for another" aria-label={`Swap ${word}`} onClick={() => swapWordAt(i)}>
+                  ↻
+                </button>
+              )}
               {tile && (
                 <div
                   className={`cn-tile cn-placed cn-${tile.kind}`}

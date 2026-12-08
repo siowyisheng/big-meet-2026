@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOARD_SIZE, isGame, kindCounts, newGame } from './game';
+import { BOARD_SIZE, isGame, kindCounts, newGame, swapWord } from './game';
 import { EVERYDAY_WORDS, GENSHIN_WORDS, WORD_LIST } from './wordList';
 
 describe('Word List', () => {
@@ -27,5 +27,17 @@ describe('newGame', () => {
   it('picks either team to start', () => {
     const starters = new Set(Array.from({ length: 100 }, () => newGame(WORD_LIST).startingTeam));
     expect(starters).toEqual(new Set(['red', 'blue']));
+  });
+});
+
+describe('swapWord', () => {
+  it('replaces only that Word Card, with a word not already on the Board, keeping the Key', () => {
+    const game = newGame(WORD_LIST);
+    const swapped = swapWord(game, 7, WORD_LIST);
+    expect(swapped.words[7]).not.toBe(game.words[7]);
+    expect(new Set(swapped.words).size).toBe(BOARD_SIZE);
+    expect(swapped.words.filter((w, i) => w !== game.words[i])).toHaveLength(1);
+    expect(swapped.key).toEqual(game.key);
+    expect(swapped.id).toBe(game.id);
   });
 });
