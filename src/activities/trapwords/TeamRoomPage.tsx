@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router';
 import {
-  TEAM_NAME, addTrap, claimCluegiver, correctGuess, deleteTrap, other, releaseCluegiver, remainingMs,
+  TEAM_NAME, addTrap, claimCluegiver, claimJudge, correctGuess, deleteTrap, other, releaseCluegiver, releaseJudge, remainingMs,
   rerollWord, startTurn, timeUp, trapped, trapsNeeded, trapsReady, wrongGuess,
   type TeamId, type TrapwordsGame,
 } from './rules';
@@ -32,7 +32,11 @@ export function TeamRoomPage() {
   if (!name) return <NameGate team={team} onName={setName} />;
   if (!game) return <div className="tw-loading">Opening the Domain…</div>;
 
-  const run = async (rule: Parameters<typeof act>[0]) => setError(await act(rule));
+  const run = async (rule: Parameters<typeof act>[0]) => {
+    const refusal = await act(rule);
+    setError(refusal);
+    return refusal;
+  };
   const deviceId = getDeviceId();
   const amCluegiver = game.cluegivers[team]?.deviceId === deviceId;
 
@@ -61,10 +65,13 @@ export function TeamRoomPage() {
         </div>
       )}
       {amCluegiver ? (
-        <CluegiverView game={game} team={team} now={now} run={run} />
+        <>
+          <CluegiverView game={game} team={team} now={now} run={run} />
+          <JudgePanel game={game} team={team} now={now} run={run} name={name} />
+        </>
       ) : (
         <>
-          <JudgePanel game={game} team={team} now={now} run={run} />
+          <JudgePanel game={game} team={team} now={now} run={run} name={name} />
           <TrapWriter game={game} team={team} run={run} />
           <OwnTeamPanel game={game} team={team} name={name} run={run} />
           {!game.turn && game.lastResult && <Reveal result={game.lastResult} />}
@@ -74,7 +81,7 @@ export function TeamRoomPage() {
   );
 }
 
-type Run = (rule: (g: TrapwordsGame, now: number) => TrapwordsGame | string) => void;
+type Run = (rule: (g: TrapwordsGame, now: number) => TrapwordsGame | string) => Promise<string | null>;
 interface PanelProps {
   game: TrapwordsGame;
   team: TeamId;
@@ -135,36 +142,102 @@ function CluegiverView({ game, team, now, run }: PanelProps & { now: number }) {
   );
 }
 
-function JudgePanel({ game, team, now, run }: PanelProps & { now: number }) {
+/**
+ * The other team's Turn, seen from this Team Room. Exactly one player here is the Judge:
+ * only their phone can record wrong guesses, a correct guess, or a Trap.
+ */
+function JudgePanel({ game, team, now, run, name }: PanelProps & { now: number; name: string }) {
   const [pickingTrap, setPickingTrap] = useState(false);
+  const [busy, setBusy] = useState(false);
   const opponent = other(team);
   const turn = game.turn?.team === opponent ? game.turn : null;
   useEffect(() => setPickingTrap(false), [turn?.startedAt]);
-  if (!turn) return null;
-  const started = turn.startedAt;
+  if (game.winner || (!turn && game.guessing !== opponent)) return null;
+
+  const deviceId = getDeviceId();
+  const judge = game.judges[opponent];
+  const amJudge = judge?.deviceId === deviceId;
+  const me = { name, deviceId };
+  const judgeOnce = async (rule: Parameters<Run>[0]) => {
+    if (busy) return;
+    setBusy(true);
+    await run(rule);
+    setBusy(false);
+  };
+
   return (
-    <section className="tw-card tw-judge">
+    <section className={`tw-card ${turn ? 'tw-judge' : ''}`}>
       <div className="tw-card-title">
-        {TEAM_NAME[opponent]} is guessing <strong>{game.challenges[opponent].word}</strong> · Cluegiver {turn.cluegiver}
+        {turn ? (
+          <>
+            {TEAM_NAME[opponent]} is guessing <strong>{game.challenges[opponent].word}</strong> · Cluegiver {turn.cluegiver}
+          </>
+        ) : (
+          <>{TEAM_NAME[opponent]} guesses next.</>
+        )}
       </div>
-      <Countdown game={game} now={now} />
-      <GuessDots used={turn.wrongGuesses} />
-      {pickingTrap ? (
+      {turn && (
+        <>
+          <Countdown game={game} now={now} />
+          <GuessDots used={turn.wrongGuesses} />
+        </>
+      )}
+
+      {!judge && (
+        <button onClick={() => run((g) => claimJudge(g, opponent, me))}>I’ll be the Judge</button>
+      )}
+      {judge && !amJudge && (
+        <p className="tw-hint">
+          Judge: <strong>{judge.name}</strong>{' '}
+          <button
+            className="tw-link"
+            onClick={() =>
+              window.confirm(`Take over judging from ${judge.name}?`) && run((g) => claimJudge(g, opponent, me, true))
+            }
+          >
+            take over
+          </button>
+        </p>
+      )}
+      {amJudge && !turn && (
+        <>
+          <p className="tw-hint">You’re the Judge for their Turn. You’ll record their guesses.</p>
+          <button className="ghost" onClick={() => run((g) => releaseJudge(g, opponent))}>Step down</button>
+        </>
+      )}
+      {amJudge && turn && !pickingTrap && (
+        <div className="tw-judge-buttons">
+          <button
+            className="tw-wrong"
+            disabled={busy}
+            onClick={() => judgeOnce((g) => wrongGuess(g, turn.startedAt, deviceId, turn.wrongGuesses, WORDS))}
+          >
+            Wrong guess
+          </button>
+          <button
+            className="tw-correct"
+            disabled={busy}
+            onClick={() => judgeOnce((g, t) => correctGuess(g, turn.startedAt, deviceId, t, WORDS))}
+          >
+            Correct!
+          </button>
+          <button className="tw-trapped" disabled={busy} onClick={() => setPickingTrap(true)}>
+            Trapped!
+          </button>
+        </div>
+      )}
+      {amJudge && turn && pickingTrap && (
         <>
           <div className="tw-card-title">Which Trap did they say?</div>
           <div className="tw-trap-pick">
             {game.challenges[opponent].traps.map((t) => (
-              <button key={t} onClick={() => run((g) => trapped(g, started, t, WORDS))}>{t}</button>
+              <button key={t} disabled={busy} onClick={() => judgeOnce((g) => trapped(g, turn.startedAt, deviceId, t, WORDS))}>
+                {t}
+              </button>
             ))}
           </div>
           <button className="ghost" onClick={() => setPickingTrap(false)}>Cancel</button>
         </>
-      ) : (
-        <div className="tw-judge-buttons">
-          <button className="tw-wrong" onClick={() => run((g) => wrongGuess(g, started, WORDS))}>Wrong guess</button>
-          <button className="tw-correct" onClick={() => run((g, t) => correctGuess(g, started, t, WORDS))}>Correct!</button>
-          <button className="tw-trapped" onClick={() => setPickingTrap(true)}>Trapped!</button>
-        </div>
       )}
     </section>
   );

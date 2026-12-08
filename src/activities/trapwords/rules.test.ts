@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addTrap, claimCluegiver, correctGuess, deleteTrap, newTrapwordsGame, releaseCluegiver, rerollWord,
+  addTrap, claimCluegiver, claimJudge, correctGuess, deleteTrap, newTrapwordsGame, releaseCluegiver, rerollWord,
   startTurn, timeUp, trapped, wrongGuess, type TeamId, type TrapwordsGame,
 } from './rules';
 
+const JUDGE = 'judge-phone';
 const WORDS = Array.from({ length: 50 }, (_, i) => `Word${i}`);
 
 function ok(result: TrapwordsGame | string): TrapwordsGame {
@@ -15,14 +16,15 @@ function ok(result: TrapwordsGame | string): TrapwordsGame {
 function begin(game: TrapwordsGame, team: TeamId, now = 1000): TrapwordsGame {
   for (let i = game.challenges[team].traps.length; i < game.positions[team]; i++) game = ok(addTrap(game, team, `trap${i}`));
   game = ok(claimCluegiver(game, team, { name: `${team}-cg`, deviceId: `${team}-phone` }));
+  game = ok(claimJudge(game, team, { name: 'judge', deviceId: JUDGE }));
   return ok(startTurn(game, team, now));
 }
 
 const clear = (game: TrapwordsGame, team: TeamId, clearMs = 10_000) =>
-  ok(correctGuess(begin(game, team, 1000), 1000, 1000 + clearMs, WORDS));
+  ok(correctGuess(begin(game, team, 1000), 1000, JUDGE, 1000 + clearMs, WORDS));
 const fail = (game: TrapwordsGame, team: TeamId) => {
   let g = begin(game, team, 1000);
-  for (let i = 0; i < 5; i++) g = ok(wrongGuess(g, 1000, WORDS));
+  for (let i = 0; i < 5; i++) g = ok(wrongGuess(g, 1000, JUDGE, i, WORDS));
   return g;
 };
 
@@ -86,7 +88,7 @@ describe('Turns', () => {
 
   it('records the Trap that was said', () => {
     let g = begin(newTrapwordsGame(WORDS), 'mondstadt');
-    g = ok(trapped(g, 1000, 'trap1', WORDS));
+    g = ok(trapped(g, 1000, JUDGE, 'trap1', WORDS));
     expect(g.lastResult).toMatchObject({ outcome: 'trapped', trapSaid: 'trap1' });
   });
 
@@ -96,6 +98,20 @@ describe('Turns', () => {
     g = ok(timeUp(g, 1000, 61_000, WORDS));
     expect(g.lastResult?.outcome).toBe('failed');
     expect(timeUp(g, 1000, 62_000, WORDS)).toMatch(/already ended/);
+  });
+
+  it('lets only the Judge record guesses, and counts a double tap once', () => {
+    let g = begin(newTrapwordsGame(WORDS), 'mondstadt', 1000);
+    expect(claimJudge(g, 'mondstadt', { name: 'Hu', deviceId: 'other' })).toMatch(/already the Judge/);
+    expect(wrongGuess(g, 1000, 'other', 0, WORDS)).toMatch(/Only the Judge/);
+    expect(correctGuess(g, 1000, 'other', 2000, WORDS)).toMatch(/Only the Judge/);
+    g = ok(wrongGuess(g, 1000, JUDGE, 0, WORDS));
+    expect(wrongGuess(g, 1000, JUDGE, 0, WORDS)).toMatch(/already counted/);
+    expect(g.turn?.wrongGuesses).toBe(1);
+    g = ok(claimJudge(g, 'mondstadt', { name: 'Hu', deviceId: 'other' }, true));
+    expect(g.judges.mondstadt?.name).toBe('Hu');
+    g = ok(correctGuess(g, 1000, 'other', 2000, WORDS));
+    expect(g.judges.mondstadt).toBeNull();
   });
 
   it('cannot release a Cluegiver mid-Turn', () => {

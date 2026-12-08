@@ -17,7 +17,7 @@
 
 .tw-tower { display: grid; grid-template-rows: repeat(4, 1fr); gap: 1vh; min-height: 0; }
 .tw-floor {
-  position: relative; display: grid; grid-template-columns: minmax(200px, 22vw) 1fr auto; align-items: center; gap: 1vw;
+  position: relative; display: grid; grid-template-columns: minmax(200px, 22vw) 1fr auto; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 1vw;
   border-radius: 16px; padding: 0 1.2vw; overflow: hidden; min-height: 0;
   border: 2px solid #d3bc8e66; box-shadow: inset 0 0 40px #0008;
 }
@@ -29,12 +29,10 @@
 .tw-floor-6 { background: linear-gradient(90deg, #2c1f45, #4a2f6e 60%, #23173a); }
 .tw-floor-9 { background: linear-gradient(90deg, #4a3518, #7a5a2a 60%, #3a2a12); }
 .tw-floor-12 { background: linear-gradient(90deg, #1b2f44, #2d5677 60%, #152536); }
-.tw-floor-label { display: flex; align-items: center; gap: 0.8vw; font-size: clamp(0.8rem, 1.1vw, 1.2rem); line-height: 1.3; }
-.tw-floor-number {
-  font-size: clamp(2rem, 4.5vw, 5rem); font-weight: bold; color: var(--gold); text-shadow: 0 2px 8px #000;
-  min-width: 1.6em; text-align: center;
-}
-.tw-floor-teams { display: flex; gap: 1vw; flex-wrap: wrap; }
+.tw-floor-label { display: flex; flex-direction: column; justify-content: center; align-self: center; line-height: 1.1; }
+.tw-floor-name { font-size: clamp(1.6rem, 3.4vw, 3.8rem); font-weight: bold; color: var(--gold); text-shadow: 0 2px 8px #000; }
+.tw-floor-traps { font-size: clamp(0.9rem, 1.3vw, 1.4rem); color: var(--ink); opacity: 0.85; margin-top: 0.2em; }
+.tw-floor-teams { display: flex; gap: 1vw; align-items: center; align-self: center; }
 .tw-token {
   display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3em 1.1em 0.3em 0.4em;
   background: var(--team); color: var(--team-ink); border-radius: 999px; font-weight: bold;
@@ -43,8 +41,7 @@
 .tw-token img { width: 1.8em; height: 1.8em; }
 .tw-token.tw-active { animation: tw-glow 1.4s ease-in-out infinite alternate; }
 @keyframes tw-glow { to { box-shadow: 0 0 0 4px #fff8, 0 0 30px var(--team); } }
-.tw-floor-art { display: flex; height: 100%; align-items: flex-end; gap: 0.3vw; padding-top: 0.6vh; }
-.tw-floor-art img { height: 95%; max-width: 9vw; object-fit: cover; border-radius: 10px; opacity: 0.9; }
+.tw-floor-art { height: 100%; width: 14vw; min-height: 0; object-fit: cover; object-position: center top; align-self: stretch; padding: 0.6vh 0; border-radius: 14px; opacity: 0.95; }
 
 .tw-status {
   display: flex; flex-direction: column; gap: 1.6vh; min-height: 0; overflow: hidden;
@@ -57,6 +54,7 @@
 .tw-final-note { color: var(--gold); font-weight: bold; }
 .tw-turn { text-align: center; }
 .tw-turn-cluegiver { font-size: 1.3rem; }
+.tw-turn-judge { color: var(--ink-dim); }
 .tw-countdown { font-size: clamp(3rem, 9vw, 9rem); font-weight: bold; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
 .tw-countdown.tw-urgent { color: #ff6b5a; animation: tw-pulse 0.5s ease-in-out infinite alternate; }
 @keyframes tw-pulse { to { transform: scale(1.06); } }
@@ -113,6 +111,7 @@
 .tw-judge .tw-countdown { font-size: 4rem; }
 .tw-judge-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .tw-judge-buttons button { padding: 1em 0.5em; font-size: 1.1rem; border-radius: 12px; }
+.tw-judge-buttons button:disabled, .tw-trap-pick button:disabled { opacity: 0.5; }
 .tw-wrong { grid-column: 1 / -1; background: #d9cfbd; }
 .tw-correct { background: #7ee08a; }
 .tw-trapped { background: #ff6b5a; color: #fff; }

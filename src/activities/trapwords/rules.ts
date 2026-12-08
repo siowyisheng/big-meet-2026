@@ -14,7 +14,8 @@ export const MAX_WRONG_GUESSES = 5;
 export const DEFAULT_TIMER_SECONDS = 60;
 const MAX_TRAP_LENGTH = 30;
 
-export interface Cluegiver {
+/** A player, identified by their phone. */
+export interface Player {
   name: string;
   deviceId: string;
 }
@@ -56,7 +57,9 @@ export interface TrapwordsGame {
   guessing: TeamId;
   /** challenges[team] is what `team` must guess; the other team writes its Traps. */
   challenges: Record<TeamId, Challenge>;
-  cluegivers: Record<TeamId, Cluegiver | null>;
+  cluegivers: Record<TeamId, Player | null>;
+  /** judges[team] is the one player from the other team who records guesses during `team`'s Turn. */
+  judges: Record<TeamId, Player | null>;
   turn: Turn | null;
   lastResult: TurnResult | null;
   /** Set when Mondstadt cleared Floor 12 and Liyue, also on Floor 12, still gets its Turn this Round. */
@@ -92,6 +95,7 @@ export function newTrapwordsGame(words: readonly string[], random: () => number 
     guessing: 'mondstadt',
     challenges: { mondstadt: { word: '', traps: [] }, liyue: { word: '', traps: [] } },
     cluegivers: { mondstadt: null, liyue: null },
+    judges: { mondstadt: null, liyue: null },
     turn: null,
     lastResult: null,
     mondstadtFinalClearMs: null,
@@ -142,7 +146,7 @@ export function rerollWord(game: TrapwordsGame, team: TeamId, words: readonly st
 
 // ---------- Cluegivers ----------
 
-export function claimCluegiver(game: TrapwordsGame, team: TeamId, who: Cluegiver): Result {
+export function claimCluegiver(game: TrapwordsGame, team: TeamId, who: Player): Result {
   const current = game.cluegivers[team];
   if (current && current.deviceId !== who.deviceId) return `${current.name} is already the Cluegiver.`;
   return { ...game, cluegivers: { ...game.cluegivers, [team]: who } };
@@ -151,6 +155,26 @@ export function claimCluegiver(game: TrapwordsGame, team: TeamId, who: Cluegiver
 export function releaseCluegiver(game: TrapwordsGame, team: TeamId): Result {
   if (turnRunningFor(game, team)) return 'You can’t step down mid-Turn.';
   return { ...game, cluegivers: { ...game.cluegivers, [team]: null } };
+}
+
+// ---------- Judges ----------
+
+/** A player from the other team claims the Judge role for `team`'s Turn. `takeOver` replaces a current Judge (e.g. whose phone died). */
+export function claimJudge(game: TrapwordsGame, team: TeamId, who: Player, takeOver = false): Result {
+  const current = game.judges[team];
+  if (current && current.deviceId !== who.deviceId && !takeOver) return `${current.name} is already the Judge.`;
+  return { ...game, judges: { ...game.judges, [team]: who } };
+}
+
+export function releaseJudge(game: TrapwordsGame, team: TeamId): Result {
+  return { ...game, judges: { ...game.judges, [team]: null } };
+}
+
+/** Refuses unless the Turn is still the one the Judge saw, and they are its Judge. */
+function judging(game: TrapwordsGame, turnStartedAt: number, judgeDeviceId: string): string | null {
+  if (game.turn?.startedAt !== turnStartedAt) return 'That Turn has already ended.';
+  if (game.judges[game.turn.team]?.deviceId !== judgeDeviceId) return 'Only the Judge can record guesses.';
+  return null;
 }
 
 // ---------- Turns ----------
@@ -168,20 +192,25 @@ export function startTurn(game: TrapwordsGame, team: TeamId, now: number): Resul
 export const remainingMs = (game: TrapwordsGame, now: number) =>
   game.turn ? Math.max(0, game.turn.startedAt + game.timerSeconds * 1000 - now) : 0;
 
-export function wrongGuess(game: TrapwordsGame, turnStartedAt: number, words: readonly string[], random: () => number = Math.random): Result {
-  if (game.turn?.startedAt !== turnStartedAt) return 'That Turn has already ended.';
-  const wrongGuesses = game.turn.wrongGuesses + 1;
-  const counted = { ...game, turn: { ...game.turn, wrongGuesses } };
+/** `seenWrongGuesses` is the count the Judge saw when pressing, so a double tap is only counted once. */
+export function wrongGuess(game: TrapwordsGame, turnStartedAt: number, judgeDeviceId: string, seenWrongGuesses: number, words: readonly string[], random: () => number = Math.random): Result {
+  const refusal = judging(game, turnStartedAt, judgeDeviceId);
+  if (refusal) return refusal;
+  if (game.turn!.wrongGuesses !== seenWrongGuesses) return 'That guess was already counted.';
+  const wrongGuesses = game.turn!.wrongGuesses + 1;
+  const counted = { ...game, turn: { ...game.turn!, wrongGuesses } };
   return wrongGuesses >= MAX_WRONG_GUESSES ? endTurn(counted, 'failed', words, random) : counted;
 }
 
-export function correctGuess(game: TrapwordsGame, turnStartedAt: number, now: number, words: readonly string[], random: () => number = Math.random): Result {
-  if (game.turn?.startedAt !== turnStartedAt) return 'That Turn has already ended.';
-  return endTurn(game, 'cleared', words, random, { clearTimeMs: now - game.turn.startedAt });
+export function correctGuess(game: TrapwordsGame, turnStartedAt: number, judgeDeviceId: string, now: number, words: readonly string[], random: () => number = Math.random): Result {
+  const refusal = judging(game, turnStartedAt, judgeDeviceId);
+  if (refusal) return refusal;
+  return endTurn(game, 'cleared', words, random, { clearTimeMs: now - turnStartedAt });
 }
 
-export function trapped(game: TrapwordsGame, turnStartedAt: number, trap: string, words: readonly string[], random: () => number = Math.random): Result {
-  if (game.turn?.startedAt !== turnStartedAt) return 'That Turn has already ended.';
+export function trapped(game: TrapwordsGame, turnStartedAt: number, judgeDeviceId: string, trap: string, words: readonly string[], random: () => number = Math.random): Result {
+  const refusal = judging(game, turnStartedAt, judgeDeviceId);
+  if (refusal) return refusal;
   return endTurn(game, 'trapped', words, random, { trapSaid: trap });
 }
 
@@ -219,6 +248,7 @@ function endTurn(
     lastResult: result,
     guessing: other(team),
     cluegivers: { ...game.cluegivers, [team]: null },
+    judges: { ...game.judges, [team]: null },
   };
   const cleared = outcome === 'cleared';
 

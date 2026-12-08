@@ -5,7 +5,7 @@ import {
   FLOORS, TEAMS, TEAM_NAME, newTrapwordsGame, other, remainingMs, setTimer, timeUp, trapsNeeded,
   type TrapwordsGame,
 } from './rules';
-import { FLOOR_THEME } from './floors';
+import { FLOOR_ART } from './floors';
 import { Countdown, GuessDots, Reveal } from './TurnStatus';
 import { EMBLEM, WORDS, useNow, useTrapwords } from './useTrapwords';
 import './trapwords.css';
@@ -49,12 +49,8 @@ export function TvBoardPage() {
         {[...FLOORS].reverse().map((floor) => (
           <section key={floor} className={`tw-floor tw-floor-${floor}`}>
             <div className="tw-floor-label">
-              <span className="tw-floor-number">{floor}</span>
-              <span>
-                <strong>{floor} Traps</strong>
-                <br />
-                {FLOOR_THEME[floor].title}
-              </span>
+              <div className="tw-floor-name">Floor {floor}</div>
+              <div className="tw-floor-traps">{floor} Traps</div>
             </div>
             <div className="tw-floor-teams">
               {TEAMS.filter((t) => game.positions[t] === floor).map((t) => (
@@ -64,11 +60,7 @@ export function TvBoardPage() {
                 </div>
               ))}
             </div>
-            <div className="tw-floor-art">
-              {FLOOR_THEME[floor].art.map((src) => (
-                <img key={src} src={src} alt="" />
-              ))}
-            </div>
+            <img className="tw-floor-art" src={FLOOR_ART[floor]} alt="" />
           </section>
         ))}
       </main>
@@ -89,7 +81,7 @@ function StatusPanel({ game, now }: { game: TrapwordsGame; now: number }) {
     const names = game.winner === 'both' ? 'Both teams' : TEAM_NAME[game.winner];
     return (
       <div className="tw-victory">
-        <img src={FLOOR_THEME[12].art[0]} alt="" />
+        <img src={FLOOR_ART[12]} alt="" />
         <h2>{names} cleared the Abyss!</h2>
         {game.lastResult && <Reveal result={game.lastResult} />}
       </div>
@@ -99,6 +91,7 @@ function StatusPanel({ game, now }: { game: TrapwordsGame; now: number }) {
   const team = game.guessing;
   const turn = game.turn;
   const cluegiver = game.cluegivers[team];
+  const judge = game.judges[team];
   const written = game.challenges[team].traps.length;
   const needed = trapsNeeded(game, team);
 
@@ -119,12 +112,14 @@ function StatusPanel({ game, now }: { game: TrapwordsGame; now: number }) {
       {turn ? (
         <div className="tw-turn">
           <div className="tw-turn-cluegiver">Cluegiver: {turn.cluegiver}</div>
+          <div className="tw-turn-judge">Judge: {judge ? judge.name : 'nobody yet!'}</div>
           <Countdown game={game} now={now} />
           <GuessDots used={turn.wrongGuesses} />
         </div>
       ) : (
         <ul className="tw-prep">
           <li className={cluegiver ? 'tw-done' : ''}>Cluegiver: {cluegiver ? cluegiver.name : 'waiting…'}</li>
+          <li className={judge ? 'tw-done' : ''}>Judge from {TEAM_NAME[other(team)]}: {judge ? judge.name : 'waiting…'}</li>
           <li className={written >= needed ? 'tw-done' : ''}>
             Traps by {TEAM_NAME[other(team)]}: {written}/{needed}
           </li>

@@ -72,7 +72,7 @@ A team's own mobile page, opened on each of that team's phones. Shows the Secret
 _Avoid_: room (alone), lobby
 
 **Floor**:
-One of the four stages on the TV board, numbered 3, 6, 9 and 12. The number is how many Traps a team faces while on it. Floor 3 is hilichurls, 6 is Abyss Mages, 9 is Eremites, 12 is the Perpetual Mechanical Array.
+One of the four stages on the TV board, called Floor 3, 6, 9 and 12. The number is how many Traps a team faces while on it. Floor 3 shows a hilichurl, 6 an Abyss Mage, 9 an Eremite, 12 the Perpetual Mechanical Array. Floors have no other names.
 _Avoid_: room, chamber, level
 
 **Position**:
@@ -89,6 +89,10 @@ _Avoid_: banned word, taboo
 **Cluegiver**:
 The one player on the guessing team who sees the Secret Word (but not its Traps) and describes it to teammates.
 _Avoid_: Spymaster (that is Codenames), clue giver
+
+**Judge**:
+The one player on the opposing team who records the guessing team's wrong guesses, correct guess, or Trap during a Turn. Nobody else can record them.
+_Avoid_: referee, scorer
 
 **Turn**:
 One team's go: its Cluegiver starts a timer and describes the Secret Word; the team has up to 5 wrong guesses. Ends as Cleared (correct guess), Trapped (Cluegiver said a Trap), or Failed (5 wrong guesses or time ran out).
