@@ -10,6 +10,10 @@ A site of small single-purpose pages that run the activities at one meetup: Gens
 The landing page that links to every Activity.
 _Avoid_: home, index, portal
 
+**Player Name**:
+The name a person goes by on this site, chosen once per phone or browser and used by every Activity.
+_Avoid_: username, nickname
+
 **Activity**:
 One self-contained page (or a small set of pages) that runs one thing we do at the meetup.
 _Avoid_: app, SPA, game (an Activity may not be a game)
@@ -47,12 +51,56 @@ _Avoid_: clue giver, captain
 **Starting Team**:
 The team (Red or Blue) chosen at random each Game to go first; it has 9 Word Cards, the other team 8. There are also 7 Neutral and 1 Assassin.
 
+### Genshin Jeopardy
+
+**Host**:
+The person running Genshin Jeopardy from the laptop: picks Clues, starts the timer, judges Responses. Not a Contestant.
+_Avoid_: quizmaster, admin
+
+**Contestant**:
+A player buzzing in from their phone. Each has a color, assigned on joining, and a Score.
+_Avoid_: player (too broad), team
+
+**Category**:
+One column of a Clue Board, e.g. *Vision Wielders*.
+_Avoid_: topic
+
+**Clue**:
+What is shown on screen for one Category and Value: exactly one of a text, an image, or an audio clip.
+_Avoid_: question
+
+**Response**:
+The correct answer to a Clue, written by the Host. Shown on screen once someone answers correctly.
+_Avoid_: answer key, solution
+
+**Value**:
+What a Clue is worth, in Mora: 1–5 million in Round 1, 2–10 million in Round 2.
+
+**Clue Board**:
+The grid of 6 Categories by 5 Values for one Round.
+_Avoid_: board (that is Codenames), grid
+
+**Round**:
+Genshin Jeopardy has Round 1 and Round 2, each with its own Clue Board. The Host moves to Round 2 by hand.
+_Avoid_: confusing with a Trapwords Round, which is two Turns
+
+**Buzz**:
+A Contestant pressing their phone's button to claim the right to respond. The first Buzz after the Host starts the timer wins.
+
+**Lockout**:
+The quarter-second a Contestant's button stays disabled after buzzing before the Host started the timer.
+
+**Score**:
+A Contestant's Mora total. Rises by the Value on a correct Response, falls by it on a wrong one, and may go negative.
+_Avoid_: money, points
+
 ## Relationships
 
 - A **Game** has exactly one **Board** and exactly one **Key**
 - A **Board** has exactly 25 **Word Cards**, drawn without repeats from the **Word List**
 - A **Cover Tile** is placed by hand. The **Board** never consults the **Key**
 - Both **Spymasters** see the same **Key**: the one belonging to the live **Game**
+- In Genshin Jeopardy, a **Contestant** who responds wrongly cannot **Buzz** again on that **Clue**
 - In Trapwords, each team writes the **Traps** for the **Secret Word** the other team must guess
 - A **Secret Word** has exactly as many **Traps** as the guessing team's **Floor** number
 
