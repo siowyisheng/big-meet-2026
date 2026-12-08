@@ -1,0 +1,13 @@
+.hub { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem; }
+.hub-header { text-align: center; margin-bottom: 3rem; }
+.hub-eyebrow { color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; }
+.hub-header h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0.3em 0; }
+.hub-activities { display: grid; gap: 1.5rem; }
+.hub-card {
+  display: flex; gap: 1.5rem; align-items: center;
+  background: var(--night-2); border: 1px solid #d3bc8e55; border-radius: 16px; padding: 1.5rem;
+}
+.hub-card img { width: 96px; height: 96px; object-fit: contain; }
+.hub-card h2 { margin: 0 0 0.3em; }
+.hub-card p { margin: 0 0 0.8em; color: var(--ink-dim); }
+.hub-card nav { display: flex; gap: 1rem; flex-wrap: wrap; }
