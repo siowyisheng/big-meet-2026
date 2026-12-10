@@ -1,6 +1,5 @@
-.hub { max-width: 900px; margin: 0 auto; padding: 4rem 1.5rem; }
+.hub { max-width: 1240px; margin: 0 auto; padding: 4rem 1.5rem; }
 .hub-header { text-align: center; margin-bottom: 3rem; }
-.hub-eyebrow { color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.8rem; }
 .hub-header h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0.3em 0; }
 .hub-activities { display: grid; gap: 1.5rem; }
 .hub-card {
@@ -14,3 +13,36 @@
 .hub-player { color: var(--ink-dim); }
 .hub-player strong { color: var(--gold); }
 .hub-link { background: none; color: var(--gold); padding: 0; text-decoration: underline; font-size: inherit; }
+
+/* Activities on the left, Teyvat Circuit Standings at the side; below the Activities on phones. */
+.hub-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .hub-body { grid-template-columns: 1fr; } }
+
+.standings {
+  position: sticky; top: 1.5rem; display: grid; gap: 0.8rem;
+  background: var(--night-2); border: 1px solid #d3bc8e55; border-radius: 16px; padding: 1.2rem 1.3rem;
+}
+@media (max-width: 860px) { .standings { position: static; } }
+.standings h2 { margin: 0; font-size: 1.2rem; color: var(--gold); }
+.standings-empty { margin: 0; color: var(--ink-dim); }
+.standings-error { margin: 0; color: #ff9a8a; font-size: 0.9rem; }
+.standings-toggle { justify-self: end; font-size: 0.85rem; }
+.standings-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.standings-list li { display: grid; grid-template-columns: 1.8rem 1fr auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 10px; background: #0003; }
+.standings-rank { font-weight: bold; color: var(--ink-dim); text-align: center; }
+.standings-place-1 { background: linear-gradient(90deg, #d3bc8e40, #0003) !important; }
+.standings-place-1 .standings-rank { color: var(--gold); }
+.standings-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.standings-gems { display: inline-flex; align-items: center; gap: 0.3em; font-weight: bold; font-variant-numeric: tabular-nums; }
+.standings-gems img { width: 1.3em; height: 1.3em; }
+
+.standings-form, .standings-editor { display: grid; gap: 0.6rem; }
+.standings-form label { display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--ink-dim); }
+.standings input { font: inherit; padding: 0.35em 0.6em; border-radius: 8px; border: 1px solid #d3bc8e66; background: #0005; color: var(--ink); min-width: 0; }
+.standings-person { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; padding: 0.5rem; border-radius: 10px; background: #0003; }
+.standings-person-tools { display: flex; gap: 0.2rem; }
+.standings-person-tools button { padding: 0.1em 0.55em; font-size: 0.8rem; }
+.standings-stepper { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto 1fr auto auto; gap: 0.25rem; }
+.standings-stepper button { padding: 0.15em 0.5em; font-size: 0.85rem; }
+.standings-gems-input { text-align: center; }
+.standings-add { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; }

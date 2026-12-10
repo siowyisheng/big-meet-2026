@@ -4,7 +4,7 @@ Small pages for running the activities at Genshin Big Meet 2026. See `CONTEXT.md
 
 | Path | What |
 | --- | --- |
-| `/` | Hub: links to every Activity |
+| `/` | Hub: links to every Activity, and the Teyvat Circuit Standings at the side (below the Activities on phones). Press **Edit** under the Standings to add, rename, reorder or remove people and change their Primogems; the first edit sets a passcode, asked once per device |
 | `/codenames` | Codenames Board, for the shared laptop. Drag Cover Tiles from the tray onto Word Cards; drag them back or right-click to remove |
 | `/codenames/key` | Codenames Key, for the Spymasters' phones. Always shows the live Game's Key and refreshes every 3 s |
 | `/trapwords` | Teyvat Trapwords TV board, for the laptop on the TV: the four Floors, whose Turn it is, timer and guesses, the reveal after each Turn, timer length and New Game |

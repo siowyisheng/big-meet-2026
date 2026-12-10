@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { setPlayerName, usePlayerName } from '../shared/player';
+import { StandingsPanel } from './StandingsPanel';
 import './hub.css';
 
 interface Activity {
@@ -68,13 +69,13 @@ export function Hub() {
   return (
     <main className="hub">
       <header className="hub-header">
-        <p className="hub-eyebrow">Six travelers · one day · one evening</p>
         <h1>Genshin Big Meet 2026</h1>
         <p className="hub-player">
-          {name ? <>You are <strong>{name}</strong> </> : 'You haven’t picked a name yet. '}
-          <button className="hub-link" onClick={changeName}>{name ? 'change' : 'pick one'}</button>
+          {name ? <>You are <strong>{name}</strong> </> : 'You haven\'t entered a name yet. '}
+          <button className="hub-link" onClick={changeName}>{name ? 'change' : 'enter your name'}</button>
         </p>
       </header>
+      <div className="hub-body">
       <section className="hub-activities">
         {ACTIVITIES.map((a) => (
           <article key={a.name} className="hub-card">
@@ -99,6 +100,8 @@ export function Hub() {
           </article>
         ))}
       </section>
+      <StandingsPanel />
+      </div>
     </main>
   );
 }
