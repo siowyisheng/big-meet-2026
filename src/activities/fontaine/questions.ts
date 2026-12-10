@@ -4,7 +4,7 @@
 export interface AuthoredQuestion {
   id: string;
   text: string;
-  /** Whole number from 0 to 1 billion; null while not yet written. */
+  /** Whole number from 0 to 1 billion; null means the Host enters it at the reveal. */
   answer: number | null;
   /** Optional note shown at the reveal, e.g. where the number comes from. */
   source: string;

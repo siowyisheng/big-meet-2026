@@ -112,7 +112,7 @@ _Avoid_: Contestant (that is Jeopardy)
 The person at the laptop who moves the Battle from one step to the next. Not a Player. Nothing moves on a timer.
 
 **Question**:
-A text question with a whole-number Answer, written ahead of time on the authoring page. A Battle plays unplayed Questions in list order; the Host can skip one, and the next unplayed one takes its place.
+A text question, written ahead of time on the authoring page, usually with its Answer. One written without an Answer gets it from the Host at the reveal. A Battle plays unplayed Questions in list order; the Host can skip one, and the next unplayed one takes its place.
 _Avoid_: Clue (that is Jeopardy)
 
 **Played**:
@@ -122,7 +122,7 @@ A Question that has been shown on the TV, including one that was skipped or repl
 A Question the Host types on the spot to use instead of the one on screen, before Guesses are shown. It has no Answer until the Host enters one at the reveal. The Question it replaced counts as Played.
 
 **Answer**:
-The true number for a Question: a whole number from 0 to 1 billion. Hidden until the reveal.
+The true number for a Question: a whole number from 0 to 1 billion. Hidden until the reveal. A Question with no Answer yet (written without one, or a Replacement Question) gets it from the Host at the reveal; it is not saved back to the authoring page.
 _Avoid_: Response (that is Jeopardy), solution
 
 **Guess**:

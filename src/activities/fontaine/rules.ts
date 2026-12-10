@@ -38,7 +38,7 @@ export interface CurrentQuestion {
   /** Authored Question id, or null for a Replacement Question. */
   questionId: string | null;
   text: string;
-  /** Unknown (null) for a Replacement Question until the Host enters it at the reveal. */
+  /** Null when the Question has no Answer yet (written without one, or replaced): the Host enters it at the reveal. */
   answer: number | null;
   source: string;
 }
@@ -148,7 +148,8 @@ export function adjustStash(game: FontaineGame, deviceId: string, delta: number)
 
 // ---------- Questions ----------
 
-const isPlayable = (q: AuthoredQuestion) => q.text.trim() !== '' && q.answer !== null;
+/** Any Question with text can be played; one without an Answer gets it from the Host at the reveal. */
+const isPlayable = (q: AuthoredQuestion) => q.text.trim() !== '';
 
 export function nextUnplayed(questions: AuthoredQuestion[], played: string[]): AuthoredQuestion | undefined {
   return questions.find((q) => isPlayable(q) && !played.includes(q.id));
@@ -288,7 +289,7 @@ export function payoutsFor(game: Pick<FontaineGame, 'players' | 'slots' | 'bets'
   return payouts;
 }
 
-/** Reveal Answer. `typedAnswer` is required for a Replacement Question and ignored otherwise. */
+/** Reveal Answer. `typedAnswer` is required when the Question has no Answer yet, and ignored otherwise. */
 export function reveal(game: FontaineGame, typedAnswer?: number | null): Result {
   if (game.step !== 'locked') return 'Lock the Bets first.';
   const answer = game.current?.answer ?? typedAnswer;

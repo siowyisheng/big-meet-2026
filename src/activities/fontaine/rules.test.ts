@@ -126,6 +126,20 @@ describe('Questions and Battles', () => {
     expect(ok(reveal(g, 41)).answer).toBe(41);
   });
 
+  it('plays a Question written without an Answer, asking the Host for it at the reveal', () => {
+    const questions = [{ id: 'open', text: 'How many?', answer: null, source: 'Ask Paimon' }, ...QUESTIONS];
+    let g = ok(showQuestion(withPlayers('a'), questions));
+    expect(g.current).toMatchObject({ questionId: 'open', answer: null });
+    g = ok(lockBets(ok(showGuesses(ok(submitGuess(g, 'a', 40))))));
+    expect(reveal(g)).toMatch(/Enter the Answer/);
+    expect(ok(reveal(g, 50)).winningSlot).toBe(4);
+  });
+
+  it('skips Questions with no text', () => {
+    const g = ok(showQuestion(withPlayers('a'), [{ id: 'blank', text: '  ', answer: 5, source: '' }, ...QUESTIONS]));
+    expect(g.current?.questionId).toBe('q1');
+  });
+
   it('makes a Question unplayed again when Show Question is undone', () => {
     const g = ok(showQuestion(withPlayers('a'), QUESTIONS));
     expect(ok(undo(g)).played).toEqual([]);

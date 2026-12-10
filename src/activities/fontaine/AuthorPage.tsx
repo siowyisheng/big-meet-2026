@@ -93,7 +93,7 @@ function Editor({ initial, played, save }: { initial: QuestionSet; played: strin
     if (window.confirm('Delete this Question?')) setQuestions(questions.filter((_, j) => j !== i));
   };
 
-  const ready = questions.filter((q) => q.text.trim() && q.answer !== null);
+  const ready = questions.filter((q) => q.text.trim());
   const unplayed = ready.filter((q) => !played.includes(q.id)).length;
 
   return (
@@ -107,7 +107,7 @@ function Editor({ initial, played, save }: { initial: QuestionSet; played: strin
       </header>
       <p className="fb-dim">
         {ready.length} Questions ready, {unplayed} unplayed. Each Battle plays the next 7 unplayed Questions, top to bottom.
-        Answers are whole numbers from 0 to 1 billion.
+        Answers are whole numbers from 0 to 1 billion; leave one empty to enter it at the reveal.
       </p>
 
       <ol className="fb-author-list">
@@ -153,7 +153,7 @@ function AnswerInput({ value, onChange }: { value: number | null; onChange: (n: 
           onChange(parseNumber(e.target.value));
         }}
       />
-      <small>{invalid ? 'Whole number, 0 to 1 billion' : parsed !== null ? formatNumber(parsed) : 'No Answer yet'}</small>
+      <small>{invalid ? 'Whole number, 0 to 1 billion' : parsed !== null ? formatNumber(parsed) : 'Host enters at the reveal'}</small>
     </label>
   );
 }
