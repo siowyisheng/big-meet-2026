@@ -9,6 +9,9 @@ import { TeamRoomPage } from './activities/trapwords/TeamRoomPage';
 import { JeopardyTvPage } from './activities/jeopardy/JeopardyTvPage';
 import { BuzzerPage } from './activities/jeopardy/BuzzerPage';
 import { AuthorPage } from './activities/jeopardy/AuthorPage';
+import { FontaineTvPage } from './activities/fontaine/FontaineTvPage';
+import { PlayPage as FontainePlayPage } from './activities/fontaine/PlayPage';
+import { AuthorPage as FontaineAuthorPage } from './activities/fontaine/AuthorPage';
 import './styles.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -23,6 +26,9 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/jeopardy" element={<JeopardyTvPage />} />
         <Route path="/jeopardy/buzz" element={<BuzzerPage />} />
         <Route path="/jeopardy/author" element={<AuthorPage />} />
+        <Route path="/fontaine" element={<FontaineTvPage />} />
+        <Route path="/fontaine/play" element={<FontainePlayPage />} />
+        <Route path="/fontaine/author" element={<FontaineAuthorPage />} />
         <Route path="*" element={<Hub />} />
       </Routes>
     </BrowserRouter>

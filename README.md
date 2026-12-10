@@ -11,6 +11,9 @@ Small pages for running the activities at Genshin Big Meet 2026. See `CONTEXT.md
 | `/trapwords/mondstadt`, `/trapwords/liyue` | Team Rooms, for phones: write Traps for the other team's Secret Word, judge their Turn, become your team's Cluegiver |
 | `/jeopardy` | Genshin Jeopardy TV, for the laptop on the TV. The Host picks Clues, presses START, and judges CORRECT / WRONG. Keys: Space = START, C = CORRECT, W = WRONG, Esc = back to the board. Right-click a used tile to re-open it; hover a Score to adjust it |
 | `/jeopardy/buzz` | Buzzer, for each Contestant's phone |
+| `/fontaine` | Fontaine Betting Battle TV, for the laptop on the TV. The Host moves each step on with the big button (or Space): Show Question, Show Guesses, Lock Bets, Reveal Answer, Next Question. Skip or Replace the Question while Guesses are open. Undo, New Game, and hover a Stash to adjust it |
+| `/fontaine/play` | Fontaine Betting Battle phones: enter a Guess, then place two Bet Markers and stack Mora on them |
+| `/fontaine/author` | Write the Questions and their whole-number Answers, behind a passcode (the first visit sets it). Each Battle plays the next 7 unplayed Questions, top to bottom |
 | `/jeopardy/author` | Write the Clues, behind a passcode. The first visit sets the passcode. Each Clue is text, an image or audio. Upload a file or paste a URL. Saves as you type |
 
 ## Develop

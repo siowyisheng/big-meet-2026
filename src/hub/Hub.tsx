@@ -42,6 +42,16 @@ const ACTIVITIES: Activity[] = [
     art: '/art/jeopardy/mora.webp',
   },
   {
+    name: 'Fontaine Betting Battle',
+    blurb: 'Guess the number, then bet on the closest Guess without going over.',
+    links: [
+      { to: '/fontaine', label: 'TV (laptop)' },
+      { to: '/fontaine/play', label: 'Play (phones)' },
+      { to: '/fontaine/author', label: 'Write Questions (Host)' },
+    ],
+    art: '/art/fontaine/furina.webp',
+  },
+  {
     name: 'Just One Unlimited',
     blurb: 'Everyone writes a one-word clue; matching clues cancel out.',
     links: [{ to: 'https://siowyisheng.github.io/just-one-unlimited/', label: 'Open Just One Unlimited ↗' }],
