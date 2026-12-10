@@ -14,6 +14,10 @@ _Avoid_: home, index, portal
 The name a person goes by on this site, chosen once per phone or browser and used by every Activity.
 _Avoid_: username, nickname
 
+**Teyvat Circuit Standings**:
+The event-wide tally shown beside the Activities on the Hub: one entry per person, kept by hand by the organiser across the whole Big Meet. Its names are typed by the organiser, not taken from Player Names, so people who don't turn up can be left off.
+_Avoid_: Score (that is Jeopardy), Stash (that is Fontaine Betting Battle), leaderboard
+
 **Activity**:
 One self-contained page (or a small set of pages) that runs one thing we do at the meetup.
 _Avoid_: app, SPA, game (an Activity may not be a game)
