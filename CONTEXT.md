@@ -94,6 +94,49 @@ The quarter-second a Contestant's button stays disabled after buzzing before the
 A Contestant's Mora total. Rises by the Value on a correct Response, falls by it on a wrong one, and may go negative.
 _Avoid_: money, points
 
+### Fontaine Betting Battle
+
+**Fontaine Betting Battle**:
+The number-guessing and betting Activity. 7 Questions; the biggest Stash at the end wins.
+_Avoid_: Wits & Wagers
+
+**Host** (Fontaine Betting Battle):
+The person at the laptop who moves the game from one step to the next. Not a player. Nothing moves on a timer.
+
+**Question**:
+A text question with a whole-number Answer, written ahead of time on the authoring page. The game plays the first 7 in order; the Host can skip one, and the next in the list replaces it.
+_Avoid_: Clue (that is Jeopardy)
+
+**Answer**:
+The true number for a Question: a whole number from 0 to 1 billion. Hidden until the reveal.
+_Avoid_: Response (that is Jeopardy), solution
+
+**Guess**:
+The number one player enters on their phone for a Question: a whole number from 0 to 1 billion.
+_Avoid_: answer (that is the true number)
+
+**Slot**:
+One space on the betting board. It holds a Guess, or several players' identical Guesses, and pays more the further it is from the middle. The leftmost Slot, **Smaller than all**, holds no Guess and wins when every Guess is over the Answer.
+_Avoid_: space, column
+
+**Odds**:
+What a Slot pays: 2:1 in the middle, then 3:1, 4:1 and 5:1 going outward; Smaller than all pays 6:1.
+
+**Bet Marker**:
+One of the two free markers each player places on Slots every Question. Markers always come back after the Question; Mora can be stacked on one.
+_Avoid_: chip, token
+
+**Bet**:
+A Bet Marker on a Slot, plus any Mora stacked on it.
+_Avoid_: wager (fine in speech, but Bet in the app)
+
+**Winning Slot**:
+The Slot holding the closest Guess that is not over the Answer; Smaller than all if every Guess is over.
+
+**Stash**:
+A player's Mora total, shown on the board at all times. Rises from Bets on the Winning Slot and from having written the winning Guess; falls by Mora lost on other Slots.
+_Avoid_: score (that is Jeopardy), money, bank
+
 ## Relationships
 
 - A **Game** has exactly one **Board** and exactly one **Key**
@@ -101,6 +144,8 @@ _Avoid_: money, points
 - A **Cover Tile** is placed by hand. The **Board** never consults the **Key**
 - Both **Spymasters** see the same **Key**: the one belonging to the live **Game**
 - In Genshin Jeopardy, a **Contestant** who responds wrongly cannot **Buzz** again on that **Clue**
+- In Fontaine Betting Battle, a player may put both Bet Markers on any Slots, including the same Slot or someone else's Guess
+- In Fontaine Betting Battle, a Bet can only stack Mora the player has in their Stash
 - In Trapwords, each team writes the **Traps** for the **Secret Word** the other team must guess
 - A **Secret Word** has exactly as many **Traps** as the guessing team's **Floor** number
 
