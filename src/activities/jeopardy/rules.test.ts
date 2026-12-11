@@ -54,11 +54,11 @@ describe('a Clue', () => {
     expect(g.current).toMatchObject({ stage: 'revealed', correctBy: 'b' });
   });
 
-  it('subtracts the Value on WRONG (going negative), reopens for the others, and bars the wrong Contestant', () => {
+  it('costs nothing on WRONG, reopens for the others, and bars the wrong Contestant', () => {
     let g = ok(buzz(opened(), 'b', 1100));
     g = ok(buzz(g, 'a', 1150));
     g = ok(judgeWrong(g, 2000));
-    expect(score(g, 'b')).toBe(-3);
+    expect(score(g, 'b')).toBe(0);
     expect(g.current).toMatchObject({ stage: 'open', openedAt: 2000, buzzes: [], wrong: ['b'] });
     expect(buzz(g, 'b', 2100)).toMatch(/already answered/);
     g = ok(buzz(g, 'a', 2200));

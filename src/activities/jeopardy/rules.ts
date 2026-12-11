@@ -196,8 +196,8 @@ export function judgeWrong(game: JeopardyGame, now: number): Result {
   const everyoneWrong = game.contestants.every((c) => wrong.includes(c.deviceId));
   return {
     ...game,
+    // A wrong Response costs nothing: the Contestant just can't Buzz again on this Clue.
     beforeLastJudgement: snapshot(game),
-    contestants: game.contestants.map((c) => (c.deviceId === responder ? { ...c, score: c.score - clue.value } : c)),
     current: everyoneWrong
       ? { ...clue, stage: 'revealed', wrong, buzzes: [] }
       : { ...clue, stage: 'open', openedAt: now, wrong, buzzes: [], buzzedAt: undefined },

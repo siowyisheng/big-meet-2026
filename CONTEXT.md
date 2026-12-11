@@ -95,7 +95,7 @@ A Contestant pressing their phone's button to claim the right to respond. The fi
 The quarter-second a Contestant's button stays disabled after buzzing before the Host started the timer.
 
 **Score**:
-A Contestant's Mora total. Rises by the Value on a correct Response, falls by it on a wrong one, and may go negative.
+A Contestant's Mora total. Rises by the Value on a correct Response; a wrong Response costs nothing. Only the Host's manual adjustment can take it below zero.
 _Avoid_: money, points
 
 ### Fontaine Betting Battle
