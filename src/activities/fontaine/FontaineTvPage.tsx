@@ -205,7 +205,7 @@ function Board({ game }: { game: FontaineGame }) {
         return (
           <div key={i} className={`fb-slot ${open ? '' : 'fb-slot-empty'} ${won ? 'fb-won' : ''} ${revealed && !won ? 'fb-lost' : ''} ${i === SMALLER_THAN_ALL ? 'fb-smaller' : ''}`}>
             <div className="fb-odds">{ODDS[i]} : 1</div>
-            <div className="fb-slot-guess">
+            <div className="fb-slot-guess" style={{ '--len': slot.guess !== null ? Math.max(6, formatNumber(slot.guess).length) : 6 } as CSSProperties}>
               {i === SMALLER_THAN_ALL ? <span className="fb-smaller-label">Smaller than all</span> : slot.guess !== null ? formatNumber(slot.guess) : ''}
             </div>
             <div className="fb-guessers">

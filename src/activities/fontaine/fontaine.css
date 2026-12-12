@@ -56,7 +56,7 @@
 .fb-board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.8vw; min-height: 0; }
 .fb-slot {
   position: relative; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); align-content: start; gap: 1vh;
-  padding: 1.4vh 0.6vw; text-align: center; min-height: 0;
+  padding: 1.4vh 0.6vw; text-align: center; min-height: 0; container-type: inline-size;
   background: linear-gradient(180deg, var(--fb-navy-2), var(--fb-navy));
   border: 1px solid var(--fb-gold-dim); outline: 1px solid var(--fb-gold-dim); outline-offset: -6px;
   clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
@@ -70,8 +70,8 @@
 .fb-slot-empty { opacity: 0.28; }
 .fb-smaller { background: linear-gradient(180deg, #1d2c5a, #0d1838); }
 .fb-odds { font-family: 'Cinzel', Georgia, serif; color: var(--fb-gold); font-size: 3vh; }
-.fb-slot-guess { font-family: 'Cinzel', Georgia, serif; font-size: clamp(1rem, 3.4vh, 2.4rem); color: #fff; min-height: 4.4vh; display: grid; place-items: center; word-break: break-all; line-height: 1.1; }
-.fb-smaller-label { font-size: 2.2vh; color: var(--fb-water); line-height: 1.2; }
+.fb-slot-guess { font-family: 'Cinzel', Georgia, serif; font-size: min(clamp(1rem, 3.4vh, 2.4rem), calc(140cqi / var(--len, 6))); color: #fff; min-height: 4.4vh; display: grid; place-items: center; white-space: nowrap; line-height: 1.1; }
+.fb-smaller-label { white-space: normal; font-size: 2.2vh; color: var(--fb-water); line-height: 1.2; }
 .fb-guessers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; min-height: 2.6vh; }
 .fb-guessers span { font-size: 1.6vh; padding: 0.1em 0.6em; border-radius: 999px; background: var(--player); color: #0a1433; }
 .fb-bets { display: flex; flex-wrap: wrap; gap: 0.5vh 0.4vw; justify-content: center; align-content: start; padding-top: 1vh; border-top: 1px solid var(--fb-gold-dim); min-height: 0; overflow: hidden; }
