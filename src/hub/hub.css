@@ -6,7 +6,14 @@
   display: flex; gap: 1.5rem; align-items: center;
   background: var(--night-2); border: 1px solid #d3bc8e55; border-radius: 16px; padding: 1.5rem;
 }
-.hub-card img { width: 96px; height: 96px; object-fit: contain; }
+.hub-card img { width: 96px; height: 96px; object-fit: contain; flex-shrink: 0; }
+.hub-card > div { min-width: 0; }
+@media (max-width: 520px) {
+  .hub { padding: 2.5rem 1rem; }
+  .hub-card { gap: 1rem; padding: 1rem; align-items: start; }
+  .hub-card img { width: 56px; height: 56px; }
+  .hub-card h2 { font-size: 1.3rem; }
+}
 .hub-card h2 { margin: 0 0 0.3em; }
 .hub-card p { margin: 0 0 0.8em; color: var(--ink-dim); }
 .hub-card nav { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -46,3 +53,12 @@
 .standings-stepper button { padding: 0.15em 0.5em; font-size: 0.85rem; }
 .standings-gems-input { text-align: center; }
 .standings-add { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; }
+
+/* Running-order number before each Activity's name. */
+.hub-num {
+  display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; margin-right: 0.5em; padding: 0 0.3em;
+  border-radius: 999px; background: #d3bc8e33; color: var(--gold); font-size: 0.7em; vertical-align: 0.2em;
+}
+.hub-submenu-toggle { background: none; color: var(--gold); padding: 0; border-radius: 0; text-decoration: underline; font-size: inherit; font-weight: inherit; }
+.hub-submenu { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid #d3bc8e33; }
+.hub-card p:last-child { margin-bottom: 0; }
