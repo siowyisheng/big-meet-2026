@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AuthoredQuestion } from './questions';
 import {
-  ODDS, SMALLER_THAN_ALL, adjustStash, finish, join, layOutSlots, lockBets, newBattle, newFontaineGame, parseNumber,
+  ODDS, SMALLER_THAN_ALL, adjustStash, markAllUnplayed, setPlayed, finish, join, layOutSlots, lockBets, newBattle, newFontaineGame, parseNumber,
   ranking, replaceQuestion, reveal, setBets, showGuesses, showQuestion, skipQuestion, submitGuess, undo,
   type FontaineGame,
 } from './rules';
@@ -138,6 +138,29 @@ describe('Questions and Battles', () => {
   it('skips Questions with no text', () => {
     const g = ok(showQuestion(withPlayers('a'), [{ id: 'blank', text: '  ', answer: 5, source: '' }, ...QUESTIONS]));
     expect(g.current?.questionId).toBe('q1');
+  });
+
+  it('lets the organiser mark Questions played or unplayed, but not the one on the TV now', () => {
+    let g = ok(showQuestion(withPlayers('a'), QUESTIONS)); // q1 on the TV
+    expect(setPlayed(g, 'q1', false)).toMatch(/on the TV/);
+    g = ok(setPlayed(g, 'q2', true)); // retire q2
+    g = ok(reveal(ok(lockBets(ok(showGuesses(ok(submitGuess(g, 'a', 1))))))));
+    expect(ok(showQuestion(g, QUESTIONS)).current?.questionId).toBe('q3');
+    expect(setPlayed(g, 'q1', false)).toMatch(/on the TV/); // still on screen until the next Question
+  });
+
+  it('keeps a mark when the Host presses Undo afterwards', () => {
+    let g = ok(showQuestion(withPlayers('a'), QUESTIONS));
+    g = ok(showGuesses(g)); // Undo copy holds played = ['q1']
+    g = ok(setPlayed(g, 'q5', true));
+    expect(ok(undo(g)).played).toContain('q5');
+  });
+
+  it('marks everything unplayed except the Question on the TV now', () => {
+    let g = ok(showQuestion(withPlayers('a'), QUESTIONS));
+    g = ok(setPlayed(ok(setPlayed(g, 'q7', true)), 'q8', true));
+    expect(ok(markAllUnplayed(g)).played).toEqual(['q1']);
+    expect(ok(markAllUnplayed(newFontaineGame(['q1', 'q2']))).played).toEqual([]);
   });
 
   it('makes a Question unplayed again when Show Question is undone', () => {

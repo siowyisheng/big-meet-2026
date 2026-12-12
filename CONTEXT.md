@@ -120,7 +120,7 @@ A text question, written ahead of time on the authoring page, usually with its A
 _Avoid_: Clue (that is Jeopardy)
 
 **Played**:
-A Question that has been shown on the TV, including one that was skipped or replaced. Played Questions are not used again by later Battles.
+A Question that has been shown on the TV, including one that was skipped or replaced, or that the organiser marked Played to retire it. Played Questions are not picked by any Battle. The organiser can mark any Question unplayed again, except the one on the TV now.
 
 **Replacement Question**:
 A Question the Host types on the spot to use instead of the one on screen, before Guesses are shown. It has no Answer until the Host enters one at the reveal. The Question it replaced counts as Played.

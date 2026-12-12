@@ -3,7 +3,7 @@ import '@fontsource/cinzel/600.css';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { blankQuestion, hashPasscode, type AuthoredQuestion, type QuestionSet } from './questions';
-import { formatNumber, parseNumber } from './rules';
+import { formatNumber, markAllUnplayed, onTvNow, parseNumber, setPlayed, type FontaineGame } from './rules';
 import { useFontaineGame, useQuestionSet } from './useFontaine';
 import './fontaine.css';
 
@@ -11,7 +11,7 @@ const UNLOCK_KEY = 'fontaine:author-unlocked';
 
 export function AuthorPage() {
   const { questionSet, update } = useQuestionSet(60_000);
-  const { game } = useFontaineGame(10_000);
+  const { game, act } = useFontaineGame(10_000);
   const [unlockedHash, setUnlockedHash] = useState(() => localStorage.getItem(UNLOCK_KEY));
 
   if (!questionSet) return <div className="fb-loading">Loading the Questions…</div>;
@@ -32,6 +32,8 @@ export function AuthorPage() {
     <Editor
       initial={questionSet}
       played={game?.played ?? []}
+      onTv={game ? onTvNow(game) : null}
+      markPlayed={(rule) => act(rule)}
       save={(next) => update((d) => ({ ...next, passcodeHash: d?.passcodeHash ?? next.passcodeHash }))}
     />
   );
@@ -60,7 +62,20 @@ function PasscodeGate({ settingNew, expected, onUnlock }: { settingNew: boolean;
 
 type SaveState = 'saved' | 'saving' | 'unsaved' | 'error';
 
-function Editor({ initial, played, save }: { initial: QuestionSet; played: string[]; save: (next: QuestionSet) => Promise<string | null> }) {
+interface EditorProps {
+  initial: QuestionSet;
+  played: string[];
+  onTv: string | null;
+  markPlayed: (rule: (g: FontaineGame) => FontaineGame | string) => Promise<string | null>;
+  save: (next: QuestionSet) => Promise<string | null>;
+}
+
+function Editor({ initial, played, onTv, markPlayed, save }: EditorProps) {
+  const [markError, setMarkError] = useState('');
+  const mark = async (rule: (g: FontaineGame) => FontaineGame | string) => {
+    const refusal = await markPlayed(rule);
+    setMarkError(refusal && refusal !== 'No change.' ? refusal : '');
+  };
   const [draft, setDraft] = useState(initial);
   const [saveState, setSaveState] = useState<SaveState>('saved');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -109,6 +124,16 @@ function Editor({ initial, played, save }: { initial: QuestionSet; played: strin
         {ready.length} Questions ready, {unplayed} unplayed. Each Battle plays the next 7 unplayed Questions, top to bottom.
         Answers are whole numbers from 0 to 1 billion; leave one empty to enter it at the reveal.
       </p>
+      <p className="fb-author-mark-all">
+        <button
+          className="ghost"
+          disabled={played.every((id) => id === onTv)}
+          onClick={() => window.confirm('Mark every Question unplayed? (The one on the TV now stays Played.)') && mark(markAllUnplayed)}
+        >
+          Mark all unplayed
+        </button>
+        {markError && <span className="fb-error">{markError}</span>}
+      </p>
 
       <ol className="fb-author-list">
         {questions.map((q, i) => {
@@ -118,6 +143,13 @@ function Editor({ initial, played, save }: { initial: QuestionSet; played: strin
               <div className="fb-author-q-head">
                 <strong>#{i + 1}</strong>
                 {isPlayed && <span className="fb-played-tag">Played</span>}
+                {onTv === q.id ? (
+                  <span className="fb-on-tv">On the TV now</span>
+                ) : (
+                  <button className="ghost fb-mark" onClick={() => mark((g) => setPlayed(g, q.id, !isPlayed))}>
+                    {isPlayed ? 'Mark unplayed' : 'Mark played'}
+                  </button>
+                )}
                 <span className="fb-author-q-tools">
                   <button className="ghost" disabled={i === 0} onClick={() => move(i, -1)} title="Move up">↑</button>
                   <button className="ghost" disabled={i === questions.length - 1} onClick={() => move(i, 1)} title="Move down">↓</button>

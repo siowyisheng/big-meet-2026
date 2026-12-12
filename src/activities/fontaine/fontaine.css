@@ -203,6 +203,9 @@
 .fb-author-q-head { display: flex; align-items: center; gap: 0.6rem; }
 .fb-author-q-head strong { font-family: 'Cinzel', Georgia, serif; color: var(--fb-gold); }
 .fb-played-tag { font-size: 0.75rem; padding: 0.1em 0.6em; border-radius: 999px; background: #666; color: #fff; }
+.fb-mark { padding: 0.05em 0.7em; font-size: 0.75rem; }
+.fb-on-tv { font-size: 0.75rem; color: var(--fb-water); }
+.fb-author-mark-all { display: flex; align-items: center; gap: 0.8rem; }
 .fb-author-q-tools { margin-left: auto; display: flex; gap: 0.3rem; }
 .fb-author-q-tools button { padding: 0.1em 0.7em; font-size: 0.85rem; }
 .fb-author-q-row { display: grid; grid-template-columns: 12rem 1fr; gap: 0.6rem; align-items: start; }

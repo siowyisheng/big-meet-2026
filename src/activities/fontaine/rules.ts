@@ -199,6 +199,28 @@ export function replaceQuestion(game: FontaineGame, text: string): Result {
   return step(game, { ...snapshot(game), ...freshQuestion, current: { questionId: null, text: clean, answer: null, source: '' } });
 }
 
+/** The authored Question the TV is showing right now, if any. */
+export const onTvNow = (game: FontaineGame) =>
+  game.step === 'lobby' || game.step === 'final' ? null : (game.current?.questionId ?? null);
+
+/** The organiser marks a Question Played (to retire it) or unplayed (to use it again). */
+export function setPlayed(game: FontaineGame, questionId: string, played: boolean): Result {
+  if (onTvNow(game) === questionId) return 'That Question is on the TV now.';
+  const isPlayed = game.played.includes(questionId);
+  if (isPlayed === played) return 'No change.';
+  const apply = (list: string[]) => (played ? [...list.filter((id) => id !== questionId), questionId] : list.filter((id) => id !== questionId));
+  // Also change the Undo copy, so the Host's Undo never brings the old mark back.
+  return { ...game, played: apply(game.played), before: game.before && { ...game.before, played: apply(game.before.played) } };
+}
+
+/** Every Question unplayed again, except the one on the TV now. */
+export function markAllUnplayed(game: FontaineGame): Result {
+  const keep = onTvNow(game);
+  const apply = (list: string[]) => list.filter((id) => id === keep);
+  if (game.played.every((id) => id === keep)) return 'No change.';
+  return { ...game, played: apply(game.played), before: game.before && { ...game.before, played: apply(game.before.played) } };
+}
+
 // ---------- Guesses ----------
 
 export function parseNumber(input: string): number | null {
