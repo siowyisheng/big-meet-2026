@@ -117,4 +117,8 @@ describe('the timer setting', () => {
     const { timerSeconds: _gone, ...old } = newJeopardyGame();
     expect(timerMs(old as JeopardyGame)).toBe(5000);
   });
+
+  it('offers 30 seconds', () => {
+    expect(timerMs(ok(setTimerSeconds(withPlayers('a'), 30)))).toBe(30000);
+  });
 });

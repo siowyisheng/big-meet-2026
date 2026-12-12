@@ -11,8 +11,11 @@ export const VALUES: Record<RoundNumber, readonly number[]> = {
 export const CATEGORY_COUNT = 6;
 
 /** Seconds the Host can choose for both the buzz window and the answer countdown. */
-export const TIMER_CHOICES = [5, 10, 15] as const;
+export const TIMER_CHOICES = [5, 10, 15, 30] as const;
 export const DEFAULT_TIMER_SECONDS = 5;
+/** Seconds to answer after buzzing in, whatever the buzz timer is. */
+export const ANSWER_SECONDS = 5;
+export const ANSWER_MS = ANSWER_SECONDS * 1000;
 export const LOCKOUT_MS = 250;
 
 /** Contestant colors, assigned in join order: the seven elements, then extras. */
@@ -56,7 +59,7 @@ export interface JeopardyGame {
   /** Device id -> time until which its button is disabled. */
   lockouts: Record<string, number>;
   showFinal: boolean;
-  /** Length of the buzz window and of the answer countdown. Missing in games saved before it existed. */
+  /** Length of the buzz window. Missing in games saved before it existed. */
   timerSeconds?: number;
   /** The game as it was just before the last CORRECT/WRONG, for undo. */
   beforeLastJudgement: Omit<JeopardyGame, 'beforeLastJudgement'> | null;
@@ -66,11 +69,11 @@ type Result = JeopardyGame | string;
 
 export const clueId = (round: RoundNumber, category: number, row: number) => `${round}-${category}-${row}`;
 
-/** Milliseconds for the buzz window and for the answer countdown. */
+/** Milliseconds for the buzz window. The answer countdown is always ANSWER_MS. */
 export const timerMs = (game: Pick<JeopardyGame, 'timerSeconds'>) => (game.timerSeconds ?? DEFAULT_TIMER_SECONDS) * 1000;
 
 export function setTimerSeconds(game: JeopardyGame, seconds: number): Result {
-  if (!(TIMER_CHOICES as readonly number[]).includes(seconds)) return 'Pick 5, 10 or 15 seconds.';
+  if (!(TIMER_CHOICES as readonly number[]).includes(seconds)) return 'Pick 5, 10, 15 or 30 seconds.';
   if (game.current?.stage === 'open' || game.current?.stage === 'answering') return 'Change the timer between Clues.';
   return { ...game, timerSeconds: seconds };
 }

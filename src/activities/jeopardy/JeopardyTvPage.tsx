@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import { serverNow } from '../../shared/sharedDoc';
 import { findClue, isAuthored, type ClueSet } from './clues';
 import {
-  CATEGORY_COUNT, TIMER_CHOICES, setTimerSeconds, timerMs, VALUES, adjustScore, backToBoard, clueId, formatMora, goToRound,
+  ANSWER_MS, CATEGORY_COUNT, TIMER_CHOICES, setTimerSeconds, timerMs, VALUES, adjustScore, backToBoard, clueId, formatMora, goToRound,
   judgeCorrect, judgeWrong, newJeopardyGame, pickClue, reopenClue, setShowFinal, start, timeUp, undoJudgement,
   type Contestant, type JeopardyGame, type OpenClue,
 } from './rules';
@@ -135,8 +135,8 @@ function HostBar({ game, act, storage }: { game: JeopardyGame; act: Act; storage
         <button className="ghost" disabled={!game.beforeLastJudgement} onClick={() => act((g) => undoJudgement(g))}>
           Undo
         </button>
-        <span className="jp-timer-setting" title="Seconds to buzz in, and seconds to answer">
-          Timer
+        <span className="jp-timer-setting" title="Seconds to buzz in. Answering is always 5 seconds.">
+          Buzz timer
           {TIMER_CHOICES.map((s) => (
             <button key={s} className={timerMs(game) === s * 1000 ? '' : 'ghost'} onClick={() => act((g) => setTimerSeconds(g, s))}>
               {s}s
@@ -230,7 +230,7 @@ function ClueView({ game, clue, clueSet, now, act }: { game: JeopardyGame; clue:
       {responder && (
         <div className="jp-responder" style={{ '--c': responder.color } as CSSProperties}>
           <span className="jp-responder-name">{responder.name}</span>
-          <span className="jp-responder-time">{Math.max(0, Math.ceil((clue.buzzedAt! + timerMs(game) - now) / 1000))}</span>
+          <span className="jp-responder-time">{Math.max(0, Math.ceil((clue.buzzedAt! + ANSWER_MS - now) / 1000))}</span>
         </div>
       )}
       {others.length > 0 && (

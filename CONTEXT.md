@@ -91,6 +91,9 @@ _Avoid_: confusing with a Trapwords Round, which is two Turns
 **Buzz**:
 A Contestant pressing their phone's button to claim the right to respond. The first Buzz after the Host starts the timer wins.
 
+**Buzz Timer**:
+How long Contestants have to Buzz once the Host starts the timer: 5, 10, 15 or 30 seconds, set by the Host between Clues. The Responder then always has 5 seconds to answer.
+
 **Lockout**:
 The quarter-second a Contestant's button stays disabled after buzzing before the Host started the timer.
 
