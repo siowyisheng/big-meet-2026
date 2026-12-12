@@ -225,7 +225,7 @@ function ClueView({ game, clue, clueSet, now, act }: { game: JeopardyGame; clue:
         )}
       </div>
 
-      {clue.stage === 'open' && <BurnoutLight key={clue.openedAt} startedAt={clue.openedAt!} now={now} durationMs={timerMs(game)} />}
+      {clue.stage === 'open' && <BurnoutLight key={clue.openedAt} startedAt={clue.openedAt!} durationMs={timerMs(game)} />}
 
       {responder && (
         <div className="jp-responder" style={{ '--c': responder.color } as CSSProperties}>
@@ -278,18 +278,18 @@ function AudioClue({ url }: { url: string }) {
 }
 
 /**
- * Light along all four screen edges that burns out over the buzz window: each edge
- * shrinks toward its middle. Transform-only animation, so it stays smooth on any laptop.
+ * A line of light around the blue Clue box that burns away, winding clockwise, over the buzz window.
+ * How far along it starts is worked out once, when it appears (e.g. on a TV that reloads mid-window):
+ * changing animation-delay on a running animation would make the browser count the time twice.
  */
-function BurnoutLight({ startedAt, now, durationMs }: { startedAt: number; now: number; durationMs: number }) {
-  const elapsed = Math.min(durationMs, Math.max(0, now - startedAt));
+function BurnoutLight({ startedAt, durationMs }: { startedAt: number; durationMs: number }) {
+  const [elapsed] = useState(() => Math.min(durationMs, Math.max(0, serverNow() - startedAt)));
   const timing = { animationDuration: `${durationMs}ms`, animationDelay: `-${elapsed}ms` };
   return (
-    <div className="jp-burnout" aria-hidden>
-      {['top', 'bottom', 'left', 'right'].map((edge) => (
-        <span key={edge} className={`jp-edge jp-edge-${edge}`} style={timing} />
-      ))}
-    </div>
+    <svg className="jp-burnout" aria-hidden>
+      <rect className="jp-burn-glow" x="0" y="0" width="100%" height="100%" pathLength={1000} style={timing} />
+      <rect className="jp-burn-core" x="0" y="0" width="100%" height="100%" pathLength={1000} style={timing} />
+    </svg>
   );
 }
 

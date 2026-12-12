@@ -72,19 +72,15 @@
 .jp-response-text { font-size: clamp(3rem, 8vw, 9rem); color: #f7c64a; text-transform: uppercase; line-height: 1; text-shadow: 3px 4px 0 #0008; animation: jp-pop 0.4s ease-out; }
 @keyframes jp-pop { from { transform: scale(0.6); opacity: 0; } }
 
-.jp-burnout { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
-.jp-edge {
-  position: absolute; background: #ffe07a; box-shadow: 0 0 18px 6px #ffb300, 0 0 40px 10px #ff8a0088;
-  animation-timing-function: linear; animation-fill-mode: forwards; will-change: transform;
+.jp-burnout { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+.jp-burnout rect {
+  fill: none; stroke-dasharray: 1000 1000; stroke-dashoffset: 0;
+  animation-name: jp-burn; animation-timing-function: linear; animation-fill-mode: forwards;
 }
-.jp-edge-top, .jp-edge-bottom { left: 0; right: 0; height: 10px; animation-name: jp-burn-x; }
-.jp-edge-left, .jp-edge-right { top: 0; bottom: 0; width: 10px; animation-name: jp-burn-y; }
-.jp-edge-top { top: 0; }
-.jp-edge-bottom { bottom: 0; }
-.jp-edge-left { left: 0; }
-.jp-edge-right { right: 0; }
-@keyframes jp-burn-x { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-@keyframes jp-burn-y { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+.jp-burn-glow { stroke: #ffb30066; stroke-width: 26px; }
+.jp-burn-core { stroke: #ffe07a; stroke-width: 9px; }
+/* The light retreats clockwise from the top-left corner until it is gone. */
+@keyframes jp-burn { to { stroke-dashoffset: -1000; } }
 
 .jp-responder {
   position: absolute; z-index: 7; left: 50%; bottom: 13vh; transform: translateX(-50%);
