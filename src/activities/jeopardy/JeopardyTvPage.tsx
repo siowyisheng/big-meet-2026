@@ -4,7 +4,7 @@ import '@fontsource/bebas-neue';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { serverNow } from '../../shared/sharedDoc';
-import { findClue, type ClueSet } from './clues';
+import { findClue, isAuthored, type ClueSet } from './clues';
 import {
   CATEGORY_COUNT, TIMER_CHOICES, setTimerSeconds, timerMs, VALUES, adjustScore, backToBoard, clueId, formatMora, goToRound,
   judgeCorrect, judgeWrong, newJeopardyGame, pickClue, reopenClue, setShowFinal, start, timeUp, undoJudgement,
@@ -209,7 +209,7 @@ function ClueView({ game, clue, clueSet, now, act }: { game: JeopardyGame; clue:
       </div>
 
       <div className="jp-clue-body">
-        {!found ? (
+        {!found || (!isAuthored(found.clue) && clue.stage !== 'revealed') ? (
           <p className="jp-clue-text">This Clue hasn’t been written yet.</p>
         ) : clue.stage === 'revealed' ? (
           <div className="jp-response">
@@ -334,28 +334,36 @@ function ScoreBar({ game, act }: { game: JeopardyGame; act: Act }) {
 }
 
 function FinalScores({ game }: { game: JeopardyGame }) {
-  const ranked = [...game.contestants].sort((a, b) => b.score - a.score);
-  const podium = [ranked[1], ranked[0], ranked[2]];
+  // Equal Scores share a place (1, 1, 3), so a tie never looks like a loss.
+  const sorted = [...game.contestants].sort((a, b) => b.score - a.score);
+  const ranked = sorted.map((c) => ({ c, place: sorted.findIndex((x) => x.score === c.score) + 1 }));
+  const at = (place: number) => ranked.filter((r) => r.place === place).map((r) => r.c);
+  const rest = ranked.filter((r) => r.place > 3);
   return (
     <div className="jp-final jp-slide-from-right">
       <h2>Final Scores</h2>
       <div className="jp-podium">
-        {podium.map((c, i) =>
-          c ? (
-            <div key={c.deviceId} className={`jp-step jp-step-${[2, 1, 3][i]}`} style={{ '--c': c.color } as CSSProperties}>
-              <div className="jp-step-name">{c.name}</div>
-              <div className="jp-step-score"><img src={MORA_ICON} alt="" /> {formatMora(c.score)}</div>
-              <div className="jp-step-block">{[2, 1, 3][i]}</div>
-            </div>
+        {[2, 1, 3].map((place) => {
+          const group = at(place);
+          return group.length === 0 ? (
+            <div key={place} />
           ) : (
-            <div key={i} />
-          ),
-        )}
+            <div key={place} className={`jp-step jp-step-${place}`} style={{ '--c': group[0].color } as CSSProperties}>
+              {group.map((c) => (
+                <div key={c.deviceId} className="jp-step-entry" style={{ '--c': c.color } as CSSProperties}>
+                  <div className="jp-step-name">{c.name}</div>
+                  <div className="jp-step-score"><img src={MORA_ICON} alt="" /> {formatMora(c.score)}</div>
+                </div>
+              ))}
+              <div className="jp-step-block">{place}</div>
+            </div>
+          );
+        })}
       </div>
-      {ranked.length > 3 && (
-        <ol className="jp-rest" start={4}>
-          {ranked.slice(3).map((c) => (
-            <li key={c.deviceId} style={{ color: c.color }}>{c.name}: {formatMora(c.score)}</li>
+      {rest.length > 0 && (
+        <ol className="jp-rest">
+          {rest.map(({ c, place }) => (
+            <li key={c.deviceId} value={place} style={{ color: c.color }}>{c.name}: {formatMora(c.score)}</li>
           ))}
         </ol>
       )}
