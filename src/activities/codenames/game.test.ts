@@ -3,10 +3,10 @@ import { BOARD_SIZE, isGame, kindCounts, newGame, swapWord } from './game';
 import { EVERYDAY_WORDS, GENSHIN_WORDS, TRAPWORDS_WORDS, WORD_LIST } from './wordList';
 
 describe('Word List', () => {
-  it('has 244 Genshin and 100 everyday words, all distinct', () => {
-    expect(GENSHIN_WORDS).toHaveLength(244);
+  it('has 300 Genshin and 100 everyday words, all distinct', () => {
+    expect(GENSHIN_WORDS).toHaveLength(300);
     expect(EVERYDAY_WORDS).toHaveLength(100);
-    expect(new Set(WORD_LIST.map((w) => w.toLowerCase())).size).toBe(344);
+    expect(new Set(WORD_LIST.map((w) => w.toLowerCase())).size).toBe(400);
   });
 
   it('has only one-word Genshin words', () => {

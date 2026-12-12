@@ -37,7 +37,7 @@ One of the 25 positions on the Board, showing one word drawn from the Word List.
 _Avoid_: card (alone), cell
 
 **Word List**:
-The pool of 344 candidate words a Game draws its 25 Word Cards from: 244 Genshin-related (characters, places, items, terms), each a single word, and 100 everyday words.
+The pool of 400 candidate words a Game draws its 25 Word Cards from: 300 Genshin-related (characters, places, items, terms), each a single word, and 100 everyday words.
 _Avoid_: dictionary, deck
 
 **Cover Tile**:

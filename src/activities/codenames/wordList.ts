@@ -1,4 +1,4 @@
-// The Word List for Codenames: 244 one-word Genshin words and 100 everyday words.
+// The Word List for Codenames: 300 one-word Genshin words and 100 everyday words.
 // Edit freely; a Game draws 25 at random from WORD_LIST.
 
 const GENSHIN_CHARACTERS = [
@@ -141,6 +141,21 @@ const GENSHIN_PLACES = [
   "Remuria",
   "Simulanka",
   "Meropide",
+  "Abyss",
+  "Chasm",
+  "Serenitea",
+  "Jueyun",
+  "Qingce",
+  "Chenyu",
+  "Tsurumi",
+  "Yashiori",
+  "Seirai",
+  "Tatarasuna",
+  "Tenshukaku",
+  "Petrichor",
+  "Vimara",
+  "Ochkanatlan",
+  "Wangsheng",
 ] as const;
 
 const GENSHIN_LORE = [
@@ -251,7 +266,48 @@ const GENSHIN_LORE = [
   "Clockwork",
   "Puppet",
   "Gacha",
-  "Five-Star"
+  "Five-Star",
+  "Ruin",
+  "Hypostasis",
+  "Regisvine",
+  "Skirmisher",
+  "Cicin",
+  "Rifthound",
+  "Specter",
+  "Wenut",
+  "Quicken",
+  "Aggravate",
+  "Burgeon",
+  "Valberry",
+  "Philanemo",
+  "Noctilucous",
+  "Onikabuto",
+  "Padisarah",
+  "Nilotpala",
+  "Lumidouce",
+  "Starsilver",
+  "Rukkhashava",
+  "Kalpalata",
+  "Starglitter",
+  "Crystalfly",
+  "Kamera",
+  "Lantern",
+  "Akasha",
+  "Rust",
+  "Blackcliff",
+  "Sacrificial",
+  "Lithic",
+  "Dragonbane",
+  "Rainslasher",
+  "Whiteblind",
+  "Widsith",
+  "Hamayumi",
+  "Cataclysm",
+  "Moonsign",
+  "Pneuma",
+  "Ousia",
+  "Electrogranum",
+  "Lumenstone",
 ] as const;
 
 const EVERYDAY = [
