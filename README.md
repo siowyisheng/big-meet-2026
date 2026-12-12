@@ -35,7 +35,7 @@ npm test
 
 ## Editing
 
-- Word List: `src/activities/codenames/wordList.ts` (Trapwords draws its Secret Words from `TRAPWORDS_WORDS`, the simpler Genshin words in the same file) (keep 300 Genshin + 100 everyday, or update the test).
+- Word List: `src/activities/codenames/wordList.ts` (Trapwords draws its Secret Words from `TRAPWORDS_WORDS`, the simpler Genshin words in the same file) (keep 244 one-word Genshin + 100 everyday, or update the test).
 - Cover Tile art: `public/art/codenames/`, mapped in `src/activities/codenames/coverTiles.ts`. Images are from the Genshin Impact Fandom wiki; all characters and art belong to HoYoverse. Fan use only.
 - Jeopardy Categories and art: Category names start in `src/activities/jeopardy/clues.ts` and can be renamed on `/jeopardy/author`. Art is in `public/art/jeopardy/`.
 - Player Name: set once per phone and shared by every Activity (`src/shared/player.ts`). Change it from the Hub.

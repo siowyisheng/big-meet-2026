@@ -3,14 +3,19 @@ import { BOARD_SIZE, isGame, kindCounts, newGame, swapWord } from './game';
 import { EVERYDAY_WORDS, GENSHIN_WORDS, TRAPWORDS_WORDS, WORD_LIST } from './wordList';
 
 describe('Word List', () => {
-  it('has 300 Genshin and 100 everyday words, all distinct', () => {
-    expect(GENSHIN_WORDS).toHaveLength(300);
+  it('has 244 Genshin and 100 everyday words, all distinct', () => {
+    expect(GENSHIN_WORDS).toHaveLength(244);
     expect(EVERYDAY_WORDS).toHaveLength(100);
-    expect(new Set(WORD_LIST.map((w) => w.toLowerCase())).size).toBe(400);
+    expect(new Set(WORD_LIST.map((w) => w.toLowerCase())).size).toBe(344);
   });
 
-  it('marks a subset of distinct Genshin words as suitable for Trapwords', () => {
-    expect(TRAPWORDS_WORDS.filter((w) => !GENSHIN_WORDS.includes(w))).toEqual([]);
+  it('has only one-word Genshin words', () => {
+    expect(GENSHIN_WORDS.filter((w) => /\s/.test(w))).toEqual([]);
+  });
+
+  it('marks distinct Genshin words as suitable for Trapwords, one-word ones taken from the Word List', () => {
+    const oneWord = TRAPWORDS_WORDS.filter((w) => !/\s/.test(w));
+    expect(oneWord.filter((w) => !GENSHIN_WORDS.includes(w))).toEqual([]);
     expect(new Set(TRAPWORDS_WORDS).size).toBe(TRAPWORDS_WORDS.length);
   });
 });
