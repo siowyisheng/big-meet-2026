@@ -1,5 +1,5 @@
 // The Key: what the Spymasters see on their phones. Always shows the live Game's Key.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { KINDS, KIND_NAME, TEAM_NAME, kindCounts, type Game } from './game';
 import { EMBLEM, artUrl } from './coverTiles';
 import { fetchLiveGame, onLocalGameChange } from './liveGame';
@@ -69,7 +69,7 @@ export function KeyPage() {
       {justChanged && <div className="cn-new-game">New Game! The Key has changed.</div>}
       <main className="cn-key-grid">
         {game.words.map((word, i) => (
-          <div key={i} className={`cn-key-cell cn-${game.key[i]}`}>
+          <div key={i} className={`cn-key-cell cn-${game.key[i]}`} style={{ '--len': Math.max(6, word.length) } as CSSProperties}>
             {word}
           </div>
         ))}

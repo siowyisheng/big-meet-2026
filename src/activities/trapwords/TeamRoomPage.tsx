@@ -68,6 +68,7 @@ export function TeamRoomPage() {
       {game.winner && (
         <div className="tw-card tw-win">
           {game.winner === 'both' ? 'It’s a tie!' : `${TEAM_NAME[game.winner]} wins!`}
+          <p className="tw-hint">Press New Game on the TV to play again.</p>
         </div>
       )}
       {amCluegiver ? (
@@ -78,8 +79,9 @@ export function TeamRoomPage() {
       ) : (
         <>
           <JudgePanel game={game} team={team} now={now} run={run} name={name} />
-          <TrapWriter game={game} team={team} run={run} />
-          <OwnTeamPanel game={game} team={team} name={name} run={run} />
+          {/* Once someone has won, only the result matters: no more Traps or Turns. */}
+          {!game.winner && <TrapWriter game={game} team={team} run={run} />}
+          {!game.winner && <OwnTeamPanel game={game} team={team} name={name} run={run} />}
           {!game.turn && game.lastResult && <Reveal result={game.lastResult} />}
         </>
       )}

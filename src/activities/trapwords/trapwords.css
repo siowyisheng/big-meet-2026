@@ -117,3 +117,5 @@
 .tw-trapped { background: #ff6b5a; color: #fff; }
 .tw-trap-pick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tw-trap-pick button { background: #ff6b5a; color: #fff; border-radius: 10px; }
+
+.tw-decider { margin: 0; text-align: center; color: var(--ink-dim); font-size: 1.1rem; }

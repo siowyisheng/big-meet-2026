@@ -111,7 +111,8 @@
   display: grid; place-items: center; text-align: center;
   background: var(--kind); color: var(--kind-ink);
   border-radius: 6px; padding: 2px;
-  font-size: clamp(0.6rem, 3vw, 1.1rem); font-weight: bold; line-height: 1.05;
+  /* Long words shrink to fit on one line instead of breaking mid-word. */
+  font-size: min(clamp(0.6rem, 4vw, 1.25rem), calc(30vw / var(--len, 6))); font-weight: bold; line-height: 1.05;
   overflow-wrap: anywhere;
 }
 .cn-key-cell.cn-assassin { outline: 2px solid #b48cff; }

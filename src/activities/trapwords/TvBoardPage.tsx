@@ -83,6 +83,14 @@ function StatusPanel({ game, now }: { game: TrapwordsGame; now: number }) {
       <div className="tw-victory">
         <img src={FLOOR_ART[12]} alt="" />
         <h2>{names} cleared the Abyss!</h2>
+        {game.mondstadtFinalClearMs !== null && game.lastResult?.team === 'liyue' && (
+          <p className="tw-decider">
+            Floor 12 Clear Times: Team Mondstadt {Math.round(game.mondstadtFinalClearMs / 1000)}s ·{' '}
+            {game.lastResult.clearTimeMs !== undefined
+              ? `Team Liyue ${Math.round(game.lastResult.clearTimeMs / 1000)}s`
+              : 'Team Liyue didn’t clear it'}
+          </p>
+        )}
         {game.lastResult && <Reveal result={game.lastResult} />}
       </div>
     );
