@@ -278,17 +278,34 @@ function AudioClue({ url }: { url: string }) {
 }
 
 /**
- * A line of light around the blue Clue box that burns away, winding clockwise, over the buzz window.
- * How far along it starts is worked out once, when it appears (e.g. on a TV that reloads mid-window):
- * changing animation-delay on a running animation would make the browser count the time twice.
+ * A line of light around the blue Clue box that burns away over the buzz window, starting from the
+ * middle of the top edge and winding clockwise. How far along it starts is worked out once, when it
+ * appears: changing animation-delay on a running animation would make the browser count the time twice.
  */
 function BurnoutLight({ startedAt, durationMs }: { startedAt: number; durationMs: number }) {
   const [elapsed] = useState(() => Math.min(durationMs, Math.max(0, serverNow() - startedAt)));
+  const svg = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const timing = { animationDuration: `${durationMs}ms`, animationDelay: `-${elapsed}ms` };
+  // Top middle → top-right → bottom-right → bottom-left → top-left → back to top middle.
+  const d = size && `M ${size.w / 2} 0 H ${size.w} V ${size.h} H 0 V 0 Z`;
   return (
-    <svg className="jp-burnout" aria-hidden>
-      <rect className="jp-burn-glow" x="0" y="0" width="100%" height="100%" pathLength={1000} style={timing} />
-      <rect className="jp-burn-core" x="0" y="0" width="100%" height="100%" pathLength={1000} style={timing} />
+    <svg ref={svg} className="jp-burnout" aria-hidden>
+      {d && (
+        <>
+          <path className="jp-burn-glow" d={d} pathLength={1000} style={timing} />
+          <path className="jp-burn-core" d={d} pathLength={1000} style={timing} />
+        </>
+      )}
     </svg>
   );
 }
