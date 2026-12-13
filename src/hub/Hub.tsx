@@ -59,6 +59,12 @@ const ACTIVITIES: Activity[] = [
     art: '/art/jeopardy/mora.webp',
   },
   {
+    name: "YS's Sharing",
+    blurb: 'Why Go is Beautiful.',
+    links: [{ to: 'https://www.alphago-games.com/view/eventname/agzero_vs_agmaster/game/0/move/0', label: 'View Game ↗' }],
+    art: '/art/codenames/hydro-ayato.webp',
+  },
+  {
     name: 'Teyvat Trapwords',
     blurb: 'Climb four Floors of the Abyss. Describe the word, dodge the Traps.',
     links: [
