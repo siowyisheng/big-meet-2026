@@ -12,7 +12,7 @@ interface ActivityLink {
 interface Activity {
   name: string;
   blurb: string;
-  /** Paths in this site, or full URLs for Activities hosted elsewhere (opened in a new tab). Empty for in-person Activities. */
+  /** Paths in this site, files under /media/, or full URLs for Activities hosted elsewhere (opened in a new tab). Empty for in-person Activities. */
   links: ActivityLink[];
   /** Links hidden behind a button that opens them inside the card. */
   submenu?: { label: string; links: ActivityLink[] };
@@ -94,7 +94,10 @@ const ACTIVITIES: Activity[] = [
   {
     name: 'Genshin Gang: History and Future',
     blurb: 'Legit presentation arh??',
-    links: [{ to: 'https://docs.google.com/presentation/d/1F0PorLvqa3_RnZE5O0KvxGCI9hPOKWiHqQNrYzOgNAA/edit?usp=sharing', label: 'Open slides ↗' }],
+    links: [
+      { to: 'https://docs.google.com/presentation/d/1F0PorLvqa3_RnZE5O0KvxGCI9hPOKWiHqQNrYzOgNAA/edit?usp=sharing', label: 'Open slides ↗' },
+      { to: '/media/genshin-gang.mp4', label: 'Play video ↗' },
+    ],
     art: '/art/fontaine/emblem.webp',
   },
   {
@@ -126,7 +129,8 @@ const ACTIVITIES: Activity[] = [
 
 function ActivityLinks({ links }: { links: ActivityLink[] }) {
   return links.map((l) =>
-    l.to.startsWith('http') ? (
+    // Other sites and files (like videos) open in a new tab; pages of this site stay in it.
+    l.to.startsWith('http') || l.to.startsWith('/media/') ? (
       <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer">
         {l.label}
       </a>
